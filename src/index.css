@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Montserrat", system-ui, sans-serif;
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-midnight-950: #02051d;
+  --color-midnight-900: #04071d;
+  --color-midnight-800: #081242;
+  --color-cobalt-500: #1b5cff;
+  --color-electric-400: #55b9ff;
+  --color-ice-200: #c8eeff;
+}
+
+@layer base {
+  html {
+    background-color: #04071d;
+    color: #f4f8ff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: #04071d;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #7dd3fc;
+      outline-offset: 3px;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* =====================================================================
+   AUTHENTIC iOS 26/27 LIQUID GLASS SURFACE (LiquidGlassNavbar + Mmmaxim)
+   ===================================================================== */
+.liquid-glass-shell {
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.liquid-glass-interactive {
+  cursor: pointer;
+}
+
+.liquid-glass-interactive:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.liquid-glass-interactive:active {
+  transform: scale(0.985);
+}
+
+.liquid-glass-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --mx: -240px;
+  --my: -240px;
+  --glow-o: 0;
+  /* Layered iOS Liquid Glass shadow + specular top gloss + cyan/magenta prismatic edge dispersion */
+  box-shadow:
+    0 20px 56px -14px rgba(1, 5, 28, 0.72),
+    0 4px 14px -4px rgba(1, 5, 28, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.56),
+    inset 0 -10px 22px -12px rgba(255, 255, 255, 0.34),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.16),
+    inset 3px 0 8px -3px rgba(60, 205, 255, 0.5),
+    inset -3px 0 8px -3px rgba(255, 78, 178, 0.42);
+  transition: box-shadow 0.28s ease;
+}
+
+.liquid-glass-shell:hover > .liquid-glass-surface {
+  box-shadow:
+    0 24px 64px -14px rgba(1, 5, 28, 0.8),
+    0 4px 18px -4px rgba(28, 128, 255, 0.25),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 -10px 24px -12px rgba(180, 230, 255, 0.42),
+    inset 0 0 0 0.75px rgba(255, 255, 255, 0.24),
+    inset 3.5px 0 9px -3px rgba(60, 210, 255, 0.65),
+    inset -3.5px 0 9px -3px rgba(255, 78, 178, 0.52);
+}
+
+/* Soft fluid specular spotlight tracking the pointer inside the glass */
+.liquid-glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glow-o);
+  transition: opacity 0.26s ease;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(125, 211, 252, 0.08) 42%,
+    transparent 74%
+  );
+}
+
+/* 1px luminous bevel border rim with diagonal crystal sheen + pointer highlight */
+.liquid-glass-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      210px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(0.95 * var(--glow-o))),
+      transparent 72%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(147, 213, 255, 0.22) 30%,
+      rgba(255, 255, 255, 0.06) 66%,
+      rgba(196, 181, 253, 0.58) 100%
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Gliding liquid lens indicator inside LiquidGlassNavbar */
+.liquid-nav-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -6px 12px -10px rgba(255, 255, 255, 0.85),
+    0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    0 4px 16px -4px rgba(10, 132, 255, 0.45);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1),
+    width 0.32s cubic-bezier(0.22, 1.2, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-shell,
+  .liquid-nav-lens {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass-surface {
+    background: #0d1438 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Metallic icy-cyan display wordmark matching the reference "PRICE" */
+.price-wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  background: linear-gradient(180deg, #effcff 0%, #a5e5ff 36%, #56b6ff 72%, #3a7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 36px rgba(47, 211, 242, 0.36));
+}
+
+.category-heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #c2ecff 0%, #6fc8ff 52%, #5998ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fanned 3D mockup hover transitions (compositor-only transform) */
+.fan-card {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-card {
+    transition: none;
+  }
+}
+
+/* Modern Scroll-Driven Entry Reveal (Progressive Enhancement per Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-scroll-reveal {
+      from {
+        opacity: 0.28;
+        transform: translateY(32px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scroll-reveal-card {
+      animation: card-scroll-reveal auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* Native <dialog> modal styling & scroll containment per Modern Web Guidance */
+dialog.order-dialog {
+  padding: 0;
+  border: 1px solid rgba(165, 224, 255, 0.42);
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, rgba(14, 22, 60, 0.88), rgba(7, 12, 38, 0.94));
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  color: #f4f8ff;
+  max-width: min(36rem, calc(100vw - 2rem));
+  width: 100%;
+  margin: auto;
+  box-shadow:
+    0 28px 90px rgba(0, 4, 24, 0.85),
+    0 0 64px rgba(47, 211, 242, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+dialog.order-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.order-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+dialog.order-dialog::backdrop {
+  background: rgba(2, 6, 28, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 0.22s ease,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+
+dialog.order-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.order-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.order-dialog,
+  dialog.order-dialog::backdrop {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Custom range slider for calculator */
+input[type="range"].neon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(47, 211, 242, 0.35), rgba(91, 94, 255, 0.48));
+  cursor: pointer;
+}
+
+input[type="range"].neon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ecfeff, #38bdf8 55%, #2563eb 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 18px rgba(47, 211, 242, 0.9);
+}
+
+input[type="range"].neon-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ecfeff, #38bdf8 55%, #2563eb 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 18px rgba(47, 211, 242, 0.9);
+}
+
+/* Non-intrusive form validation styling per Modern Web Guidance */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: rgba(248, 113, 113, 0.85);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.45);
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
