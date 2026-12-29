@@ -14,7 +14,7 @@
 
 @layer base {
   html {
-    background-color: #04071d;
+    background-color: #020618;
     color: #f4f8ff;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -31,7 +31,7 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: #04071d;
+    background-color: #020618;
   }
 
   button,
@@ -94,26 +94,26 @@
   --mx: -240px;
   --my: -240px;
   --glow-o: 0;
+  /* Disciplined ice-blue & crisp white optical glass rim (no pink/purple neon) */
   box-shadow:
-    0 14px 36px -12px rgba(1, 5, 28, 0.62),
-    inset 0 1px 1px rgba(255, 255, 255, 0.48),
-    inset 0 -8px 18px -12px rgba(255, 255, 255, 0.28),
-    inset 0 0 0 0.75px rgba(255, 255, 255, 0.14),
-    inset 2.5px 0 7px -3px rgba(60, 205, 255, 0.42),
-    inset -2.5px 0 7px -3px rgba(255, 78, 178, 0.35);
-  transition: box-shadow 0.25s ease;
+    0 16px 40px -14px rgba(1, 5, 24, 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -8px 18px -14px rgba(147, 210, 255, 0.22),
+    inset 0 0 0 0.75px rgba(186, 224, 255, 0.14),
+    inset 2px 0 6px -3px rgba(125, 211, 252, 0.34),
+    inset -2px 0 6px -3px rgba(59, 130, 246, 0.28);
+  transition: box-shadow 0.24s ease;
 }
 
 @media (hover: hover) {
   .liquid-glass-shell:hover > .liquid-glass-surface {
     box-shadow:
-      0 20px 54px -14px rgba(1, 5, 28, 0.76),
-      0 4px 18px -4px rgba(28, 128, 255, 0.22),
-      inset 0 1px 1.5px rgba(255, 255, 255, 0.68),
-      inset 0 -10px 22px -12px rgba(180, 230, 255, 0.38),
-      inset 0 0 0 0.75px rgba(255, 255, 255, 0.22),
-      inset 3px 0 8px -3px rgba(60, 210, 255, 0.6),
-      inset -3px 0 8px -3px rgba(255, 78, 178, 0.48);
+      0 20px 52px -14px rgba(1, 5, 24, 0.78),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.52),
+      inset 0 -10px 22px -14px rgba(147, 210, 255, 0.30),
+      inset 0 0 0 0.75px rgba(186, 224, 255, 0.22),
+      inset 2.5px 0 7px -3px rgba(125, 211, 252, 0.48),
+      inset -2.5px 0 7px -3px rgba(59, 130, 246, 0.38);
   }
 }
 
@@ -129,33 +129,33 @@
     transition: opacity 0.24s ease;
     background: radial-gradient(
       240px circle at var(--mx) var(--my),
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(125, 211, 252, 0.07) 42%,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(125, 211, 252, 0.05) 42%,
       transparent 74%
     );
   }
 }
 
-/* Luminous crystal bevel rim border */
+/* Luminous cool-crystal bevel rim border */
 .liquid-glass-surface::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.1px;
+  padding: 1px;
   pointer-events: none;
   background:
     radial-gradient(
       200px circle at var(--mx) var(--my),
-      rgba(255, 255, 255, calc(0.92 * var(--glow-o))),
+      rgba(255, 255, 255, calc(0.85 * var(--glow-o))),
       transparent 72%
     ),
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(147, 213, 255, 0.20) 32%,
-      rgba(255, 255, 255, 0.06) 66%,
-      rgba(196, 181, 253, 0.50) 100%
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(147, 213, 255, 0.18) 32%,
+      rgba(255, 255, 255, 0.05) 68%,
+      rgba(125, 211, 252, 0.36) 100%
     );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,

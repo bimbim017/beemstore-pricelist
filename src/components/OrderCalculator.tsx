@@ -1,24 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  Calculator,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Eye,
-  Gamepad2,
-  Heart,
-  Layers,
-  Layout,
-  MessageCircle,
-  Minus,
-  Palette,
-  Plus,
-  Presentation,
-  ShoppingBag,
-  Sparkles,
-  Trash2,
-  Zap,
-} from 'lucide-react';
+import { Copy, Eye, MessageCircle, Minus, Plus, Trash2 } from 'lucide-react';
 import {
   CATEGORY_META,
   DESAIN_ITEMS,
@@ -90,13 +71,13 @@ interface OrderCalculatorProps {
   onCopyMessage: (message: string, label?: string) => void;
 }
 
-const CATEGORY_TABS: { id: CategoryId; label: string; Icon: typeof Palette }[] = [
-  { id: 'desain', label: 'Desain', Icon: Palette },
-  { id: 'infografis', label: 'Infografis', Icon: Layers },
-  { id: 'presentasi', label: 'PPT', Icon: Presentation },
-  { id: 'landing-page', label: 'Landing Page', Icon: Layout },
-  { id: 'undangan-digital', label: 'Undangan', Icon: Heart },
-  { id: 'mlbb', label: 'Joki MLBB', Icon: Gamepad2 },
+const CATEGORY_TABS: { id: CategoryId; label: string }[] = [
+  { id: 'desain', label: 'Desain' },
+  { id: 'infografis', label: 'Infografis' },
+  { id: 'presentasi', label: 'PPT' },
+  { id: 'landing-page', label: 'Web' },
+  { id: 'undangan-digital', label: 'Undangan' },
+  { id: 'mlbb', label: 'MLBB' },
 ];
 
 export function OrderCalculator({
@@ -121,7 +102,6 @@ export function OrderCalculator({
 }: OrderCalculatorProps) {
   const [nameTouched, setNameTouched] = useState(false);
 
-  // Build live configured item for whichever category tab is active
   const currentDraftItem: CartItem = useMemo(() => {
     switch (calc.activeCategory) {
       case 'desain': {
@@ -146,8 +126,8 @@ export function OrderCalculator({
           key: `infografis-${qty === 6 ? 'paket6' : 'custom'}`,
           category: 'infografis',
           categoryLabel: CATEGORY_META.infografis.shortLabel,
-          title: qty === 6 ? 'Paket 6 Feed IG / Infografis' : 'Infografis & Konten Feed',
-          detail: `${qty} slide, ${pricing.tierLabel}`,
+          title: qty === 6 ? 'Paket 6 Feed IG' : 'Infografis & Feed',
+          detail: `${qty} slide (${pricing.tierLabel})`,
           unitPrice: pricing.unitPrice,
           qty,
           unitLabel: 'slide',
@@ -161,7 +141,7 @@ export function OrderCalculator({
           key: 'presentasi-ppt',
           category: 'presentasi',
           categoryLabel: CATEGORY_META.presentasi.shortLabel,
-          title: 'Presentasi & PPT Custom',
+          title: 'Presentasi & PPT',
           detail: `${slides} slide @ ${formatIDR(unitPrice)} (${tierLabel})`,
           unitPrice,
           qty: slides,
@@ -176,9 +156,9 @@ export function OrderCalculator({
           key: calc.webFullCustom ? 'web-full-custom' : 'web-blocks',
           category: 'landing-page',
           categoryLabel: CATEGORY_META['landing-page'].shortLabel,
-          title: calc.webFullCustom ? 'Landing Page Full Custom + Deploy' : 'Landing Page Custom',
+          title: calc.webFullCustom ? 'Landing Page Full Custom' : 'Landing Page',
           detail: calc.webFullCustom
-            ? 'Full custom UI + Deploy online'
+            ? 'Full custom + deploy'
             : `${blocks} blok @ ${formatIDR(pricing.unitPrice)}`,
           unitPrice: pricing.unitPrice,
           qty: calc.webFullCustom ? 1 : blocks,
@@ -200,7 +180,7 @@ export function OrderCalculator({
           category: 'undangan-digital',
           categoryLabel: CATEGORY_META['undangan-digital'].shortLabel,
           title: pkg.name,
-          detail: extras.length > 0 ? `Plus ${extras.join(' + ')}` : '1 paket siap pakai',
+          detail: extras.length > 0 ? `Plus ${extras.join(' + ')}` : '1 paket',
           unitPrice: total,
           qty: 1,
           unitLabel: 'paket',
@@ -217,8 +197,8 @@ export function OrderCalculator({
             key: `mlbb-grading-${calc.mlbbReqHero ? 'hero' : 'std'}`,
             category: 'mlbb',
             categoryLabel: CATEGORY_META.mlbb.shortLabel,
-            title: 'Joki MLBB Mythic Grading (10 Match)',
-            detail: calc.mlbbReqHero ? '10 match + Request Hero/MVP' : '10 match grading penuh',
+            title: 'Joki MLBB Mythic Grading (10×)',
+            detail: calc.mlbbReqHero ? '10 match + Req Hero' : '10 match grading',
             unitPrice: base,
             qty: 1,
             unitLabel: 'paket',
@@ -247,7 +227,7 @@ export function OrderCalculator({
             key: `mlbb-classic-${calc.mlbbReqHero ? 'hero' : 'std'}`,
             category: 'mlbb',
             categoryLabel: CATEGORY_META.mlbb.shortLabel,
-            title: 'Push Winrate Classic MLBB',
+            title: 'Push WR Classic MLBB',
             detail: `${count} match${calc.mlbbReqHero ? ' + Req Hero' : ''}`,
             unitPrice: unit,
             qty: count,
@@ -263,7 +243,7 @@ export function OrderCalculator({
           category: 'mlbb',
           categoryLabel: CATEGORY_META.mlbb.shortLabel,
           title: `Joki Rank MLBB (${tier.label})`,
-          detail: `${count} bintang @ ${formatIDR(unit)}${calc.mlbbReqHero ? ' (incl. Req Hero)' : ''}`,
+          detail: `${count} bintang @ ${formatIDR(unit)}${calc.mlbbReqHero ? ' + Req Hero' : ''}`,
           unitPrice: unit,
           qty: count,
           unitLabel: 'bintang',
@@ -273,7 +253,6 @@ export function OrderCalculator({
     }
   }, [calc]);
 
-  // If cart has items, checkout uses cart; otherwise checkout seamlessly uses the live configured draft
   const effectiveItems = cart.length > 0 ? cart : [currentDraftItem];
   const isUsingDraftOnly = cart.length === 0;
   const hasMlbbInOrder = effectiveItems.some((item) => item.category === 'mlbb');
@@ -309,33 +288,28 @@ export function OrderCalculator({
     <section
       id="kalkulator"
       aria-labelledby="calculator-heading"
-      className="scroll-mt-24 pt-6"
+      className="scroll-mt-24 pt-2"
     >
       <LiquidGlass
-        radius={26}
-        bezel={24}
+        radius={24}
+        bezel={22}
         refraction={32}
         dispersion={0}
         blur={8}
-        saturation={175}
-        tint="rgba(12, 18, 52, 0.48)"
-        contentClassName="p-4 sm:p-7"
+        saturation={165}
+        tint="rgba(10, 18, 50, 0.52)"
+        contentClassName="p-5 sm:p-7"
       >
-        {/* Section Header */}
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-sky-300/20 pb-5">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-400/12 px-3 py-1 text-xs font-semibold text-sky-200">
-              <Calculator className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
-              KALKULATOR ESTIMASI OTOMATIS
-            </div>
             <h2
               id="calculator-heading"
-              className="category-heading text-2xl uppercase tracking-wide sm:text-3xl"
+              className="category-heading text-xl uppercase tracking-wide sm:text-2xl"
             >
-              HITUNG PAKET &amp; ORDER CEPAT
+              HITUNG ESTIMASI
             </h2>
-            <p className="mt-1 text-sm text-slate-300/85">
-              Atur jumlah slide, blok web, undangan digital, atau bintang MLBB agar harga terhitung otomatis dan langsung jadi pesan order siap kirim.
+            <p className="mt-1 text-xs text-slate-300/80 sm:text-sm">
+              Atur layanan dan jumlahnya, lalu kirim langsung ke WhatsApp.
             </p>
           </div>
 
@@ -343,25 +317,22 @@ export function OrderCalculator({
             <button
               type="button"
               onClick={onClearCart}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-rose-300/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/20"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-medium text-slate-200 transition hover:bg-white/12"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset Pilihan ({cart.length})
+              Reset ({cart.length})
             </button>
           )}
         </div>
 
         <form onSubmit={handleSubmitWhatsApp} aria-labelledby="calculator-heading" noValidate>
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
-            {/* LEFT COLUMN: Package Configurator */}
-            <div className="space-y-6 lg:col-span-7">
-              {/* Category Selector Tabs */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* LEFT: Clean Configurator */}
+            <div className="space-y-5 lg:col-span-7">
               <fieldset>
-                <legend className="mb-2.5 text-xs font-bold uppercase tracking-widest text-sky-200/80">
-                  1. Pilih Kategori Layanan
-                </legend>
-                <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
-                  {CATEGORY_TABS.map(({ id, label, Icon }) => {
+                <legend className="visually-hidden">Pilih kategori layanan</legend>
+                <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+                  {CATEGORY_TABS.map(({ id, label }) => {
                     const active = calc.activeCategory === id;
                     return (
                       <button
@@ -369,53 +340,52 @@ export function OrderCalculator({
                         type="button"
                         onClick={() => calc.setActiveCategory(id)}
                         aria-pressed={active}
-                        className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-xs font-bold transition ${
+                        className={`min-h-[42px] rounded-xl border px-2 text-xs font-semibold transition ${
                           active
-                            ? 'border-sky-300 bg-gradient-to-b from-sky-400/28 to-blue-600/35 text-white shadow-[0_0_24px_rgba(56,189,248,0.3)]'
-                            : 'border-sky-300/15 bg-slate-900/45 text-slate-300 hover:border-sky-300/40 hover:bg-slate-800/55 hover:text-white'
+                            ? 'border-white bg-white text-[#040a24]'
+                            : 'border-white/12 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        <Icon className={`h-4 w-4 ${active ? 'text-sky-300' : 'text-slate-400'}`} aria-hidden="true" />
-                        <span>{label}</span>
+                        {label}
                       </button>
                     );
                   })}
                 </div>
               </fieldset>
 
-              {/* Dynamic Controls per Category */}
-              <div className="rounded-2xl border border-sky-300/20 bg-[#070d2e]/75 p-4 sm:p-5">
+              {/* Category-specific fields */}
+              <div className="rounded-2xl border border-white/10 bg-[#050b24]/70 p-4 sm:p-5">
                 {calc.activeCategory === 'desain' && (
                   <div className="space-y-4">
                     <div>
-                      <label htmlFor="desain-select" className="mb-1.5 block text-sm font-semibold text-sky-100">
-                        Jenis Desain / Poligrafi
+                      <label htmlFor="desain-select" className="mb-1.5 block text-xs font-semibold text-slate-200">
+                        Jenis Desain
                       </label>
                       <select
                         id="desain-select"
                         name="desainType"
                         value={calc.desainItemId}
                         onChange={(e) => calc.setDesainItemId(e.target.value)}
-                        className="min-h-[48px] w-full rounded-xl border border-sky-300/30 bg-[#0b1544] px-3.5 text-white transition focus:border-sky-300"
+                        className="min-h-[46px] w-full rounded-xl border border-white/15 bg-[#091238] px-3.5 text-sm text-white"
                       >
                         {DESAIN_ITEMS.map((item) => (
-                          <option key={item.id} value={item.id} className="bg-[#0b1544]">
+                          <option key={item.id} value={item.id} className="bg-[#091238]">
                             {item.name} ({formatIDR(item.price)})
                           </option>
                         ))}
                       </select>
                     </div>
 
-                    <div>
-                      <label htmlFor="desain-qty" className="mb-1.5 block text-sm font-semibold text-sky-100">
-                        Jumlah Desain / Paket
+                    <div className="flex items-center justify-between gap-3">
+                      <label htmlFor="desain-qty" className="text-xs font-semibold text-slate-200">
+                        Jumlah
                       </label>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => calc.setDesainQty(Math.max(1, calc.desainQty - 1))}
                           aria-label="Kurangi jumlah desain"
-                          className="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-400/10 text-white hover:bg-sky-400/25"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/6 text-white hover:bg-white/12"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
@@ -429,13 +399,13 @@ export function OrderCalculator({
                             const num = parseInt(e.target.value.replace(/\D/g, ''), 10);
                             calc.setDesainQty(Number.isNaN(num) ? 1 : Math.min(50, Math.max(1, num)));
                           }}
-                          className="min-h-[48px] w-24 rounded-xl border border-sky-300/30 bg-[#0b1544] text-center font-bold text-white"
+                          className="min-h-[40px] w-16 rounded-xl border border-white/15 bg-[#091238] text-center text-sm font-bold text-white"
                         />
                         <button
                           type="button"
                           onClick={() => calc.setDesainQty(Math.min(50, calc.desainQty + 1))}
                           aria-label="Tambah jumlah desain"
-                          className="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-300/30 bg-sky-400/10 text-white hover:bg-sky-400/25"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/6 text-white hover:bg-white/12"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -445,12 +415,12 @@ export function OrderCalculator({
                 )}
 
                 {calc.activeCategory === 'infografis' && (
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label htmlFor="info-slides" className="text-sm font-semibold text-sky-100">
-                        Jumlah Slide Infografis / Feed
+                      <label htmlFor="info-slides" className="text-xs font-semibold text-slate-200">
+                        Jumlah Slide
                       </label>
-                      <span className="rounded-full bg-sky-400/20 px-3 py-0.5 text-sm font-extrabold text-sky-200">
+                      <span className="text-sm font-bold text-sky-300">
                         {calc.infografisSlides} slide
                       </span>
                     </div>
@@ -464,29 +434,26 @@ export function OrderCalculator({
                       onChange={(e) => calc.setInfografisSlides(Number(e.target.value))}
                       className="neon-range"
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-200">
-                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        {infoPricing.tierLabel}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                      <span>{infoPricing.tierLabel}</span>
                       <button
                         type="button"
                         onClick={() => calc.setInfografisSlides(6)}
-                        className="rounded-lg border border-sky-300/30 bg-sky-400/10 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-400/20"
+                        className="rounded-lg border border-white/15 bg-white/6 px-2.5 py-1 font-medium text-sky-200 hover:bg-white/12"
                       >
-                        Pakai Paket Hemat 6 Feed (Rp 135rb)
+                        Paket 6 Feed (Rp 135rb)
                       </button>
                     </div>
                   </div>
                 )}
 
                 {calc.activeCategory === 'presentasi' && (
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label htmlFor="ppt-slides" className="text-sm font-semibold text-sky-100">
-                        Total Slide Presentasi (PPT / Canva)
+                      <label htmlFor="ppt-slides" className="text-xs font-semibold text-slate-200">
+                        Jumlah Slide PPT
                       </label>
-                      <span className="rounded-full bg-sky-400/20 px-3 py-0.5 text-sm font-extrabold text-sky-200">
+                      <span className="text-sm font-bold text-sky-300">
                         {calc.pptSlides} slide
                       </span>
                     </div>
@@ -500,10 +467,9 @@ export function OrderCalculator({
                       onChange={(e) => calc.setPptSlides(Number(e.target.value))}
                       className="neon-range"
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/18 px-2.5 py-1 font-semibold text-sky-200">
-                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        {pptTier.tierLabel}: {formatIDR(pptTier.unitPrice)} / slide
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                      <span>
+                        {pptTier.tierLabel}: {formatIDR(pptTier.unitPrice)}/slide
                       </span>
                       <div className="flex gap-1.5">
                         {[10, 25, 45].map((preset) => (
@@ -511,9 +477,9 @@ export function OrderCalculator({
                             key={preset}
                             type="button"
                             onClick={() => calc.setPptSlides(preset)}
-                            className="rounded-lg border border-sky-300/25 bg-white/5 px-2 py-1 font-semibold text-slate-200 hover:border-sky-300/60"
+                            className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-slate-200 hover:border-sky-300/60"
                           >
-                            {preset} slide
+                            {preset}
                           </button>
                         ))}
                       </div>
@@ -524,15 +490,15 @@ export function OrderCalculator({
                 {calc.activeCategory === 'landing-page' && (
                   <div className="space-y-4">
                     <fieldset>
-                      <legend className="mb-2 text-sm font-semibold text-sky-100">
-                        Skema Paket Website
+                      <legend className="mb-2 text-xs font-semibold text-slate-200">
+                        Tipe Paket
                       </legend>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         <label
-                          className={`flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm transition ${
+                          className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 text-xs font-medium transition sm:text-sm ${
                             !calc.webFullCustom
-                              ? 'border-sky-300 bg-sky-400/18 text-white'
-                              : 'border-sky-300/20 bg-[#0b1544]/70 text-slate-300'
+                              ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                              : 'border-white/12 bg-[#091238]/60 text-slate-300'
                           }`}
                         >
                           <input
@@ -542,13 +508,13 @@ export function OrderCalculator({
                             onChange={() => calc.setWebFullCustom(false)}
                             className="h-4 w-4 accent-sky-400"
                           />
-                          <span>Hitung per Blok / Section</span>
+                          <span>Hitung per Blok</span>
                         </label>
                         <label
-                          className={`flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm transition ${
+                          className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 text-xs font-medium transition sm:text-sm ${
                             calc.webFullCustom
-                              ? 'border-sky-300 bg-sky-400/18 text-white'
-                              : 'border-sky-300/20 bg-[#0b1544]/70 text-slate-300'
+                              ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                              : 'border-white/12 bg-[#091238]/60 text-slate-300'
                           }`}
                         >
                           <input
@@ -564,12 +530,12 @@ export function OrderCalculator({
                     </fieldset>
 
                     {!calc.webFullCustom && (
-                      <div className="space-y-3 pt-1">
+                      <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <label htmlFor="web-blocks" className="text-sm font-semibold text-sky-100">
+                          <label htmlFor="web-blocks" className="text-xs font-semibold text-slate-200">
                             Jumlah Blok / Section
                           </label>
-                          <span className="rounded-full bg-sky-400/20 px-3 py-0.5 text-sm font-extrabold text-sky-200">
+                          <span className="text-sm font-bold text-sky-300">
                             {calc.webBlocks} blok
                           </span>
                         </div>
@@ -583,8 +549,8 @@ export function OrderCalculator({
                           onChange={(e) => calc.setWebBlocks(Number(e.target.value))}
                           className="neon-range"
                         />
-                        <p className="text-xs font-medium text-sky-200/85">
-                          {webPricing.tierLabel}: {formatIDR(webPricing.unitPrice)} / blok (Hero, Fitur, Harga, Testimoni, CTA, dll.)
+                        <p className="text-xs text-slate-300/80">
+                          {webPricing.tierLabel}: {formatIDR(webPricing.unitPrice)}/blok
                         </p>
                       </div>
                     )}
@@ -592,10 +558,10 @@ export function OrderCalculator({
                 )}
 
                 {calc.activeCategory === 'undangan-digital' && (
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     <fieldset>
-                      <legend className="mb-2 text-sm font-semibold text-sky-100">
-                        Pilih Paket Undangan Digital
+                      <legend className="mb-2 text-xs font-semibold text-slate-200">
+                        Paket Undangan Digital
                       </legend>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {UNDANGAN_PACKAGES.map((pkg) => {
@@ -603,29 +569,29 @@ export function OrderCalculator({
                           return (
                             <label
                               key={pkg.id}
-                              className={`flex min-h-[56px] cursor-pointer flex-col justify-between gap-1 rounded-xl border px-3.5 py-2.5 text-xs transition ${
+                              className={`flex min-h-[54px] cursor-pointer flex-col justify-between gap-1 rounded-xl border px-3 py-2.5 text-xs transition ${
                                 selected
-                                  ? 'border-pink-300/75 bg-pink-400/15 text-white'
-                                  : 'border-sky-300/20 bg-[#0b1544]/70 text-slate-300 hover:border-sky-300/45'
+                                  ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                                  : 'border-white/12 bg-[#091238]/60 text-slate-300'
                               }`}
                             >
                               <span className="flex items-center justify-between gap-2">
-                                <span className="flex items-center gap-2 font-bold">
+                                <span className="flex items-center gap-2 font-semibold">
                                   <input
                                     type="radio"
                                     name="undanganPkg"
                                     value={pkg.id}
                                     checked={selected}
                                     onChange={() => calc.setUndanganPackageId(pkg.id)}
-                                    className="h-4 w-4 accent-pink-400"
+                                    className="h-4 w-4 accent-sky-400"
                                   />
                                   <span>{pkg.name}</span>
                                 </span>
-                                <span className="shrink-0 font-extrabold text-sky-300">
+                                <span className="shrink-0 font-bold text-sky-300">
                                   {formatIDR(pkg.price)}
                                 </span>
                               </span>
-                              <span className="pl-6 text-[11px] leading-snug text-slate-300/80">
+                              <span className="pl-6 text-[11px] leading-snug text-slate-300/75">
                                 {pkg.desc}
                               </span>
                             </label>
@@ -635,8 +601,8 @@ export function OrderCalculator({
                     </fieldset>
 
                     {calc.undanganPackageId === 'undangan-basic' && (
-                      <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-sky-300/25 bg-sky-500/10 px-3.5 py-2.5 text-sm">
-                        <span className="flex items-center gap-2.5">
+                      <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3 text-xs sm:text-sm">
+                        <span className="flex items-center gap-2.5 text-slate-100">
                           <input
                             type="checkbox"
                             name="undanganAddMusic"
@@ -644,17 +610,15 @@ export function OrderCalculator({
                             onChange={(e) => calc.setUndanganAddMusic(e.target.checked)}
                             className="h-4 w-4 accent-sky-400"
                           />
-                          <span className="font-medium text-sky-100">
-                            Add-on Musik Latar &amp; Galeri Foto
-                          </span>
+                          <span>Tambah Musik &amp; Galeri</span>
                         </span>
-                        <span className="text-xs font-bold text-sky-300">+Rp 15.000</span>
+                        <span className="font-bold text-sky-300">+Rp 15.000</span>
                       </label>
                     )}
 
                     {calc.undanganPackageId !== 'undangan-video' && (
-                      <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-sky-300/25 bg-sky-500/10 px-3.5 py-2.5 text-sm">
-                        <span className="flex items-center gap-2.5">
+                      <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3 text-xs sm:text-sm">
+                        <span className="flex items-center gap-2.5 text-slate-100">
                           <input
                             type="checkbox"
                             name="undanganAddDomain"
@@ -662,37 +626,35 @@ export function OrderCalculator({
                             onChange={(e) => calc.setUndanganAddDomain(e.target.checked)}
                             className="h-4 w-4 accent-sky-400"
                           />
-                          <span className="font-medium text-sky-100">
-                            Upgrade Custom Domain .com (namaacara.com)
-                          </span>
+                          <span>Custom Domain .com</span>
                         </span>
-                        <span className="text-xs font-bold text-sky-300">+Rp 145.000</span>
+                        <span className="font-bold text-sky-300">+Rp 145.000</span>
                       </label>
                     )}
                   </div>
                 )}
 
                 {calc.activeCategory === 'mlbb' && (
-                  <div className="space-y-4">
+                  <div className="space-y-3.5">
                     <fieldset>
-                      <legend className="mb-2 text-sm font-semibold text-sky-100">
-                        Mode Joki MLBB
+                      <legend className="mb-2 text-xs font-semibold text-slate-200">
+                        Mode Joki
                       </legend>
                       <div className="grid grid-cols-2 gap-2">
                         {(
                           [
                             { id: 'rank', label: 'Push Rank / ★' },
                             { id: 'grading', label: 'Mythic Grading (10×)' },
-                            { id: 'mabar', label: 'Jasa Mabar Ranked' },
+                            { id: 'mabar', label: 'Mabar Ranked' },
                             { id: 'classic', label: 'Push WR Classic' },
                           ] as { id: MlbbMode; label: string }[]
                         ).map((opt) => (
                           <label
                             key={opt.id}
-                            className={`flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition sm:text-sm ${
+                            className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs font-medium transition sm:text-sm ${
                               calc.mlbbMode === opt.id
-                                ? 'border-amber-300/75 bg-amber-400/15 text-amber-100'
-                                : 'border-sky-300/20 bg-[#0b1544]/70 text-slate-300 hover:border-sky-300/45'
+                                ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                                : 'border-white/12 bg-[#091238]/60 text-slate-300'
                             }`}
                           >
                             <input
@@ -701,7 +663,7 @@ export function OrderCalculator({
                               value={opt.id}
                               checked={calc.mlbbMode === opt.id}
                               onChange={() => calc.setMlbbMode(opt.id)}
-                              className="h-4 w-4 accent-amber-400"
+                              className="h-4 w-4 accent-sky-400"
                             />
                             <span>{opt.label}</span>
                           </label>
@@ -711,20 +673,20 @@ export function OrderCalculator({
 
                     {calc.mlbbMode === 'rank' && (
                       <fieldset>
-                        <legend className="mb-2 text-sm font-semibold text-sky-100">
-                          Tier Rank Saat Ini
+                        <legend className="mb-2 text-xs font-semibold text-slate-200">
+                          Tier Rank
                         </legend>
                         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {MLBB_RANK_TIERS.map((tier) => (
                             <label
                               key={tier.id}
-                              className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition sm:text-sm ${
+                              className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 text-xs transition ${
                                 calc.mlbbTierId === tier.id
-                                  ? 'border-sky-300 bg-sky-400/20 text-white'
-                                  : 'border-sky-300/20 bg-[#0b1544]/65 text-slate-300'
+                                  ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                                  : 'border-white/12 bg-[#091238]/60 text-slate-300'
                               }`}
                             >
-                              <span className="flex items-center gap-2">
+                              <span className="flex items-center gap-2 font-medium">
                                 <input
                                   type="radio"
                                   name="mlbbTier"
@@ -733,7 +695,7 @@ export function OrderCalculator({
                                   onChange={() => calc.setMlbbTierId(tier.id)}
                                   className="h-4 w-4 accent-sky-400"
                                 />
-                                <span className="font-semibold">{tier.label}</span>
+                                <span>{tier.label}</span>
                               </span>
                               <span className="font-bold text-sky-300">
                                 {formatIDR(tier.pricePerStar)}/★
@@ -745,13 +707,13 @@ export function OrderCalculator({
                     )}
 
                     {calc.mlbbMode !== 'grading' && (
-                      <div className="space-y-2.5">
+                      <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <label htmlFor="mlbb-count" className="text-sm font-semibold text-sky-100">
-                            {calc.mlbbMode === 'rank' ? 'Target Jumlah Bintang (★)' : 'Jumlah Match'}
+                          <label htmlFor="mlbb-count" className="text-xs font-semibold text-slate-200">
+                            {calc.mlbbMode === 'rank' ? 'Jumlah Bintang' : 'Jumlah Match'}
                           </label>
-                          <span className="rounded-full bg-amber-400/20 px-3 py-0.5 text-sm font-extrabold text-amber-200">
-                            {calc.mlbbCount} {calc.mlbbMode === 'rank' ? 'bintang' : 'match'}
+                          <span className="text-sm font-bold text-sky-300">
+                            {calc.mlbbCount} {calc.mlbbMode === 'rank' ? '★' : 'match'}
                           </span>
                         </div>
                         <input
@@ -767,8 +729,8 @@ export function OrderCalculator({
                       </div>
                     )}
 
-                    <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-sky-300/25 bg-sky-500/10 px-3.5 py-2.5 text-sm">
-                      <span className="flex items-center gap-2.5">
+                    <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3 text-xs sm:text-sm">
+                      <span className="flex items-center gap-2.5 text-slate-100">
                         <input
                           type="checkbox"
                           name="mlbbReqHero"
@@ -776,53 +738,47 @@ export function OrderCalculator({
                           onChange={(e) => calc.setMlbbReqHero(e.target.checked)}
                           className="h-4 w-4 accent-sky-400"
                         />
-                        <span className="font-medium text-sky-100">
-                          Tambah Request Hero / Target MVP
-                        </span>
+                        <span>Request Hero / MVP</span>
                       </span>
-                      <span className="text-xs font-bold text-amber-300">
-                        +{calc.mlbbMode === 'grading' ? 'Rp 20.000' : 'Rp 2.000 / match'}
+                      <span className="font-bold text-sky-300">
+                        +{calc.mlbbMode === 'grading' ? 'Rp 20.000' : 'Rp 2.000/match'}
                       </span>
                     </label>
                   </div>
                 )}
 
-                {/* Draft subtotal & Add to Multi-Order Cart Button */}
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-sky-300/15 pt-4">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
                   <div>
-                    <p className="text-xs text-slate-300/80">Estimasi konfigurasi saat ini:</p>
-                    <p className="font-['Montserrat'] text-lg font-extrabold text-sky-300">
+                    <p className="text-[11px] text-slate-300/75">Subtotal item</p>
+                    <p className="font-['Montserrat'] text-base font-extrabold text-sky-300 tabular-nums">
                       {formatIDR(currentDraftItem.subtotal)}
-                      <span className="ml-2 text-xs font-medium text-slate-300">
-                        ({currentDraftItem.detail})
-                      </span>
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onAddCartItem(currentDraftItem)}
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-sky-300/60 bg-sky-400/20 px-4 py-2 text-sm font-bold text-white shadow-[0_0_20px_rgba(56,189,248,0.22)] transition hover:bg-sky-400/32"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-sky-300/45 bg-sky-400/15 px-3.5 text-xs font-bold text-white transition hover:bg-sky-400/25"
                   >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    Tambah ke Daftar Order
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    Tambah ke Daftar
                   </button>
                 </div>
               </div>
 
-              {/* Speed Option Fieldset */}
+              {/* Speed option */}
               <fieldset>
-                <legend className="mb-2.5 text-xs font-bold uppercase tracking-widest text-sky-200/80">
-                  2. Kecepatan Pengerjaan
+                <legend className="mb-2 text-xs font-semibold text-slate-300">
+                  Pengerjaan
                 </legend>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-2 gap-2">
                   <label
-                    className={`flex min-h-[54px] cursor-pointer items-center justify-between gap-2 rounded-2xl border px-4 py-3 transition ${
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition sm:text-sm ${
                       speed === 'reguler'
-                        ? 'border-sky-300 bg-sky-400/18 text-white'
-                        : 'border-sky-300/18 bg-[#070d2e]/70 text-slate-300 hover:border-sky-300/40'
+                        ? 'border-sky-300/70 bg-sky-400/15 text-white'
+                        : 'border-white/12 bg-[#050b24]/65 text-slate-300'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
+                    <span className="flex items-center gap-2 font-medium">
                       <input
                         type="radio"
                         name="speedOption"
@@ -831,60 +787,40 @@ export function OrderCalculator({
                         onChange={() => setSpeed('reguler')}
                         className="h-4 w-4 accent-sky-400"
                       />
-                      <span>
-                        <span className="block text-sm font-bold">Reguler</span>
-                        <span className="block text-[11px] text-slate-300/80">
-                          Antrean normal (1–3 hari)
-                        </span>
-                      </span>
+                      <span>Reguler</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-200">
-                      <Clock className="h-3 w-3" aria-hidden="true" />
-                      Gratis
-                    </span>
+                    <span className="text-[11px] text-slate-300/80">Standar</span>
                   </label>
 
                   <label
-                    className={`flex min-h-[54px] cursor-pointer items-center justify-between gap-2 rounded-2xl border px-4 py-3 transition ${
+                    className={`flex min-h-[48px] cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition sm:text-sm ${
                       speed === 'express'
-                        ? 'border-amber-300/80 bg-amber-400/16 text-white shadow-[0_0_22px_rgba(251,191,36,0.2)]'
-                        : 'border-sky-300/18 bg-[#070d2e]/70 text-slate-300 hover:border-amber-300/45'
+                        ? 'border-sky-300/80 bg-sky-400/20 text-white'
+                        : 'border-white/12 bg-[#050b24]/65 text-slate-300'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
+                    <span className="flex items-center gap-2 font-medium">
                       <input
                         type="radio"
                         name="speedOption"
                         value="express"
                         checked={speed === 'express'}
                         onChange={() => setSpeed('express')}
-                        className="h-4 w-4 accent-amber-400"
+                        className="h-4 w-4 accent-sky-400"
                       />
-                      <span>
-                        <span className="block text-sm font-bold">Express Prioritas</span>
-                        <span className="block text-[11px] text-slate-300/80">
-                          Fast-track selesai ≤ 24 jam
-                        </span>
-                      </span>
+                      <span>Express 24 Jam</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[11px] font-bold text-amber-200">
-                      <Zap className="h-3 w-3" aria-hidden="true" />
-                      +25%
-                    </span>
+                    <span className="text-[11px] font-bold text-sky-300">+25%</span>
                   </label>
                 </div>
               </fieldset>
 
-              {/* Optional Brief Inputs */}
-              <div className="space-y-3.5 rounded-2xl border border-sky-300/18 bg-[#070d2e]/65 p-4 sm:p-5">
-                <p className="text-xs font-bold uppercase tracking-widest text-sky-200/80">
-                  3. Data Singkat &amp; Brief (Opsional)
-                </p>
-
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {/* Brief Inputs */}
+              <div className="space-y-3 rounded-2xl border border-white/10 bg-[#050b24]/60 p-4">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="order-name" className="mb-1 block text-xs font-semibold text-sky-100">
-                      Nama / Panggilan
+                    <label htmlFor="order-name" className="mb-1 block text-xs font-medium text-slate-300">
+                      Nama (opsional)
                     </label>
                     <input
                       id="order-name"
@@ -892,18 +828,18 @@ export function OrderCalculator({
                       type="text"
                       autoComplete="name"
                       enterKeyHint="next"
-                      placeholder="Contoh: Nabil"
+                      placeholder="Nama panggilan"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       onBlur={() => setNameTouched(true)}
                       aria-invalid={nameTouched && customerName.length > 0 && customerName.trim().length < 2}
-                      className="min-h-[48px] w-full rounded-xl border border-sky-300/25 bg-[#0b1544] px-3.5 text-white placeholder:text-slate-400/75"
+                      className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#091238] px-3 text-sm text-white placeholder:text-slate-400/65"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="order-deadline" className="mb-1 block text-xs font-semibold text-sky-100">
-                      Target Deadline
+                    <label htmlFor="order-deadline" className="mb-1 block text-xs font-medium text-slate-300">
+                      Deadline (opsional)
                     </label>
                     <input
                       id="order-deadline"
@@ -913,15 +849,15 @@ export function OrderCalculator({
                       placeholder="Misal: Besok, 19.00"
                       value={deadline}
                       onChange={(e) => setDeadline(e.target.value)}
-                      className="min-h-[48px] w-full rounded-xl border border-sky-300/25 bg-[#0b1544] px-3.5 text-white placeholder:text-slate-400/75"
+                      className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#091238] px-3 text-sm text-white placeholder:text-slate-400/65"
                     />
                   </div>
                 </div>
 
                 {hasMlbbInOrder && (
                   <div>
-                    <label htmlFor="mlbb-userid" className="mb-1 block text-xs font-semibold text-amber-200">
-                      User ID &amp; Server MLBB (untuk Joki / Mabar)
+                    <label htmlFor="mlbb-userid" className="mb-1 block text-xs font-medium text-sky-200">
+                      User ID &amp; Server MLBB
                     </label>
                     <input
                       id="mlbb-userid"
@@ -935,82 +871,75 @@ export function OrderCalculator({
                       placeholder="Contoh: 123456789 (2345)"
                       value={mlbbUserId}
                       onChange={(e) => setMlbbUserId(e.target.value)}
-                      className="min-h-[48px] w-full rounded-xl border border-amber-300/35 bg-[#0b1544] px-3.5 text-white placeholder:text-slate-400/75"
+                      className="min-h-[44px] w-full rounded-xl border border-sky-300/35 bg-[#091238] px-3 text-sm text-white placeholder:text-slate-400/65"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="order-notes" className="mb-1 block text-xs font-semibold text-sky-100">
-                    Catatan / Brief Singkat
+                  <label htmlFor="order-notes" className="mb-1 block text-xs font-medium text-slate-300">
+                    Catatan / Brief
                   </label>
                   <textarea
                     id="order-notes"
                     name="notes"
                     rows={2}
-                    placeholder="Contoh: Tema warna biru neon, atau request hero Fanny / Ling..."
+                    placeholder="Tulis tema warna, ukuran, atau req hero..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full rounded-xl border border-sky-300/25 bg-[#0b1544] px-3.5 py-2.5 text-white placeholder:text-slate-400/75"
+                    className="w-full rounded-xl border border-white/15 bg-[#091238] px-3 py-2 text-sm text-white placeholder:text-slate-400/65"
                   />
                 </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Live Summary & Auto-Filled Checkout */}
-            <div className="flex flex-col justify-between rounded-2xl border border-sky-300/30 bg-gradient-to-b from-[#0d1954]/90 to-[#060c2d]/95 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] lg:sticky lg:top-6 lg:col-span-5 lg:self-start">
+            {/* RIGHT: Concise Summary & WhatsApp Checkout */}
+            <div className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#060d2c]/85 p-4 sm:p-5 lg:sticky lg:top-20 lg:col-span-5 lg:self-start">
               <div>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <ShoppingBag className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                    <h3 className="font-['Montserrat'] text-sm font-extrabold uppercase tracking-wider text-sky-200">
-                      Ringkasan Order
-                    </h3>
-                  </div>
-                  <span className="rounded-full border border-sky-300/25 bg-sky-400/12 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200">
-                    {isUsingDraftOnly ? 'Preview Langsung' : `${cart.length} item terpilih`}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h3 className="font-['Montserrat'] text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                    Ringkasan Order
+                  </h3>
+                  <span className="text-[11px] text-slate-400">
+                    {isUsingDraftOnly ? '1 layanan' : `${cart.length} layanan`}
                   </span>
                 </div>
 
-                {/* Selected Items List */}
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {effectiveItems.map((item) => (
                     <li
                       key={item.key}
-                      className="rounded-xl border border-sky-300/18 bg-white/[0.04] p-3"
+                      className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="inline-block rounded bg-sky-400/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-200">
-                            {item.categoryLabel}
-                          </span>
-                          <p className="mt-1 text-sm font-bold text-white">{item.title}</p>
-                          <p className="text-xs text-slate-300/80">{item.detail}</p>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-white">{item.title}</p>
+                          <p className="text-xs text-slate-400">{item.detail}</p>
                         </div>
-                        <p className="shrink-0 font-['Montserrat'] text-sm font-extrabold text-sky-300">
+                        <p className="shrink-0 font-['Montserrat'] text-sm font-bold text-sky-300 tabular-nums">
                           {formatIDR(item.subtotal)}
                         </p>
                       </div>
 
                       {!isUsingDraftOnly && (
-                        <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2">
+                        <div className="mt-2 flex items-center justify-between border-t border-white/8 pt-2">
                           <div className="flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => onUpdateCartQty(item.key, -1)}
                               aria-label={`Kurangi ${item.title}`}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-300/25 bg-white/5 text-white hover:bg-sky-400/20"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white hover:bg-white/12"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="min-w-7 text-center text-xs font-bold text-white">
+                            <span className="min-w-6 text-center text-xs font-bold text-white">
                               {item.qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => onUpdateCartQty(item.key, 1)}
                               aria-label={`Tambah ${item.title}`}
-                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-300/25 bg-white/5 text-white hover:bg-sky-400/20"
+                              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white hover:bg-white/12"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -1018,9 +947,8 @@ export function OrderCalculator({
                           <button
                             type="button"
                             onClick={() => onRemoveCartItem(item.key)}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-rose-300/90 hover:text-rose-200"
+                            className="text-xs text-slate-400 hover:text-rose-300"
                           >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Hapus
                           </button>
                         </div>
@@ -1028,70 +956,58 @@ export function OrderCalculator({
                     </li>
                   ))}
                 </ul>
-
-                {isUsingDraftOnly && (
-                  <p className="mt-2.5 text-[11.5px] leading-relaxed text-sky-200/75">
-                    Tips: Klik <strong>Tambah ke Daftar Order</strong> atau klik langsung item pada Price List di atas untuk menggabungkan beberapa jasa sekaligus (misal PPT + Joki MLBB).
-                  </p>
-                )}
               </div>
 
-              {/* Price Breakdown & CTA Buttons */}
-              <div className="mt-6 space-y-4 border-t border-sky-300/20 pt-4">
-                <div className="space-y-1.5 text-sm">
-                  <div className="flex items-center justify-between text-slate-300">
-                    <span>Subtotal Layanan</span>
-                    <span className="font-semibold text-white">{formatIDR(totals.baseTotal)}</span>
-                  </div>
+              <div className="mt-5 space-y-3 border-t border-white/10 pt-4">
+                <div className="space-y-1 text-sm">
                   {totals.expressFee > 0 && (
-                    <div className="flex items-center justify-between text-amber-200">
-                      <span>Express Prioritas (+25%)</span>
-                      <span className="font-semibold">+{formatIDR(totals.expressFee)}</span>
-                    </div>
+                    <>
+                      <div className="flex items-center justify-between text-xs text-slate-400">
+                        <span>Subtotal</span>
+                        <span className="tabular-nums">{formatIDR(totals.baseTotal)}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-sky-200">
+                        <span>Express (+25%)</span>
+                        <span className="tabular-nums">+{formatIDR(totals.expressFee)}</span>
+                      </div>
+                    </>
                   )}
-                  <div className="flex items-baseline justify-between pt-2">
-                    <span className="text-sm font-bold uppercase tracking-wider text-sky-200">
+                  <div className="flex items-baseline justify-between pt-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                       Total Estimasi
                     </span>
-                    <span className="font-['Unbounded'] text-2xl font-black tracking-tight text-sky-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.45)] sm:text-[1.65rem]">
+                    <span className="font-['Unbounded'] text-xl font-black tracking-tight text-white tabular-nums sm:text-2xl">
                       {formatIDR(totals.grandTotal)}
                     </span>
                   </div>
                 </div>
 
-                {/* Primary WhatsApp CTA */}
                 <button
                   type="submit"
-                  className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-5 py-3 text-sm font-extrabold tracking-wide text-slate-950 shadow-[0_10px_32px_rgba(16,185,129,0.42)] transition hover:brightness-110 active:scale-[0.99]"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 active:scale-[0.99]"
                 >
-                  <MessageCircle className="h-5 w-5 stroke-[2.4]" aria-hidden="true" />
-                  ORDER VIA WHATSAPP
+                  <MessageCircle className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                  Order via WhatsApp
                 </button>
 
-                {/* Preview & Copy Utility Buttons */}
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenPreview(effectiveItems, formattedMessage)}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-sky-300/25 bg-white/5 px-3 text-xs font-semibold text-sky-100 transition hover:bg-white/10"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
                   >
-                    <Eye className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     Preview Pesan
                   </button>
                   <button
                     type="button"
                     onClick={() => onCopyMessage(formattedMessage)}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-sky-300/25 bg-white/5 px-3 text-xs font-semibold text-sky-100 transition hover:bg-white/10"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
                   >
-                    <Copy className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
-                    Salin Format
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    Salin Teks
                   </button>
                 </div>
-
-                <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-slate-300/75">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  Konsultasi gratis dulu sebelum DP / pembayaran.
-                </p>
               </div>
             </div>
           </div>

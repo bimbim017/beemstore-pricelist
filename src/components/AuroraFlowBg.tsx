@@ -230,14 +230,14 @@ function shouldRunWebGL(): boolean {
  * - On mobile / touch devices: uses zero-overhead layered CSS aurora gradients so scrolling stays locked at 60-120fps.
  */
 export function AuroraFlowBg({
-  background = '#04071d',
-  color1 = '#2FD3F2',
-  color2 = '#6C5CE7',
-  speed = 42,
-  size = 105,
+  background = '#020618',
+  color1 = '#4CC3FF',
+  color2 = '#1649E8',
+  speed = 36,
+  size = 108,
   angle = -165,
-  hover = 110,
-  reach = 260,
+  hover = 95,
+  reach = 250,
   resolution = 40,
 }: AuroraFlowBgProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -399,9 +399,9 @@ export function AuroraFlowBg({
       const vLen = Math.hypot(vx, vy) / Math.max(ch, 1);
       const vCap = vLen > 3 ? 3 / vLen : 1;
 
-      const c1 = hexToRgb01(v.color1, [0.18, 0.83, 0.95]);
-      const c2 = hexToRgb01(v.color2, [0.42, 0.36, 0.91]);
-      const bg = hexToRgb01(v.background, [0.016, 0.027, 0.114]);
+      const c1 = hexToRgb01(v.color1, [0.30, 0.76, 1.0]);
+      const c2 = hexToRgb01(v.color2, [0.086, 0.286, 0.91]);
+      const bg = hexToRgb01(v.background, [0.008, 0.024, 0.094]);
       const bgLum = 0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2];
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
@@ -480,16 +480,15 @@ export function AuroraFlowBg({
       style={{ background }}
     >
       {!useCanvas || failed ? (
-        /* Ultra-lightweight zero-GPU-jank CSS Aurora backdrop for mobile & touch devices */
+        /* Lightweight pure midnight-cobalt CSS backdrop for mobile & touch devices */
         <div
           className="absolute inset-0"
           style={{
             background: `
-              radial-gradient(88% 46% at 78% 8%, rgba(47, 211, 242, 0.30) 0%, rgba(16, 62, 198, 0.14) 48%, transparent 76%),
-              radial-gradient(82% 44% at 14% 34%, rgba(108, 92, 231, 0.34) 0%, rgba(34, 48, 168, 0.12) 52%, transparent 78%),
-              radial-gradient(84% 44% at 86% 64%, rgba(47, 211, 242, 0.24) 0%, rgba(28, 72, 210, 0.10) 52%, transparent 78%),
-              radial-gradient(90% 48% at 24% 92%, rgba(108, 92, 231, 0.28) 0%, transparent 74%),
-              linear-gradient(180deg, #04071d 0%, #060e36 48%, #040822 100%)
+              radial-gradient(85% 44% at 76% 6%, rgba(34, 114, 255, 0.34) 0%, rgba(12, 46, 158, 0.14) 50%, transparent 78%),
+              radial-gradient(80% 42% at 12% 38%, rgba(22, 82, 235, 0.28) 0%, transparent 74%),
+              radial-gradient(82% 44% at 88% 72%, rgba(56, 178, 255, 0.18) 0%, transparent 74%),
+              linear-gradient(180deg, #020618 0%, #040d33 52%, #020518 100%)
             `,
           }}
         />

@@ -254,25 +254,25 @@ export const UNDANGAN_PACKAGES: UndanganPackage[] = [
     id: 'undangan-basic',
     name: 'Web Undangan Basic',
     price: 45000,
-    desc: 'Tema pilihan, countdown, peta Google Maps, nama tamu unlimited',
+    desc: 'Pilih tema, countdown, maps lokasi, nama tamu bebas',
   },
   {
     id: 'undangan-premium',
     name: 'Web Undangan Premium',
     price: 75000,
-    desc: 'Full animasi, musik latar, galeri foto, RSVP, amplop digital',
+    desc: 'Musik latar, galeri foto, RSVP, amplop digital',
   },
   {
     id: 'undangan-eksklusif',
     name: 'Web Eksklusif Custom',
     price: 120000,
-    desc: 'Desain custom sesuai tema acara, buku tamu live, revisi fleksibel',
+    desc: 'Desain dari nol sesuai request acara, buku tamu live',
   },
   {
     id: 'undangan-video',
     name: 'Video Undangan Reels/Story',
     price: 35000,
-    desc: 'Format vertikal HD 30-45 detik siap kirim ke WA & Instagram',
+    desc: 'Video vertikal HD 30-45 detik siap kirim WA & IG',
   },
 ];
 
@@ -416,9 +416,9 @@ export function formatIDR(amount: number): string {
 }
 
 export function getPptUnitPrice(slides: number): { unitPrice: number; tierLabel: string } {
-  if (slides >= 41) return { unitPrice: 6000, tierLabel: 'Tier Hemat 41+ slide' };
-  if (slides >= 21) return { unitPrice: 7500, tierLabel: 'Tier Menengah 21-40 slide' };
-  return { unitPrice: 9000, tierLabel: 'Tier Standar 5-20 slide' };
+  if (slides >= 41) return { unitPrice: 6000, tierLabel: '41+ slide' };
+  if (slides >= 21) return { unitPrice: 7500, tierLabel: '21-40 slide' };
+  return { unitPrice: 9000, tierLabel: '5-20 slide' };
 }
 
 export function getInfografisPricing(slides: number): {
@@ -430,20 +430,20 @@ export function getInfografisPricing(slides: number): {
     return {
       unitPrice: 22500,
       subtotal: 135000,
-      tierLabel: 'Paket Spesial 6 Feed IG (Hemat Rp 15.000)',
+      tierLabel: 'Paket 6 Feed IG (hemat Rp 15.000)',
     };
   }
   if (slides >= 2) {
     return {
       unitPrice: 25000,
       subtotal: slides * 25000,
-      tierLabel: 'Harga Grosir 2+ slide',
+      tierLabel: '2+ slide',
     };
   }
   return {
     unitPrice: 35000,
     subtotal: 35000,
-    tierLabel: 'Harga Satuan 1 slide',
+    tierLabel: 'Satuan 1 slide',
   };
 }
 
@@ -456,20 +456,20 @@ export function getLandingPagePricing(blocks: number, isFullCustom: boolean): {
     return {
       unitPrice: 590000,
       subtotal: 590000,
-      tierLabel: 'Full Custom + Deploy Domain/Vercel',
+      tierLabel: 'Full Custom + Deploy',
     };
   }
   if (blocks >= 5) {
     return {
       unitPrice: 95000,
       subtotal: blocks * 95000,
-      tierLabel: 'Tier Hemat 5+ blok',
+      tierLabel: '5+ blok',
     };
   }
   return {
     unitPrice: 115000,
     subtotal: blocks * 115000,
-    tierLabel: 'Tier Standar 2-4 blok',
+    tierLabel: '2-4 blok',
   };
 }
 

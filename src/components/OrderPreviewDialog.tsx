@@ -139,7 +139,7 @@ export function OrderPreviewDialog({
             href={buildWhatsAppUrl(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-3 text-xs font-extrabold text-slate-950 transition hover:brightness-110"
+            className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Kirim via WhatsApp
