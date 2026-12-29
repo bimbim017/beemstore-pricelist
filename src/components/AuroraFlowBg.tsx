@@ -12,8 +12,8 @@ interface AuroraFlowBgProps {
   resolution?: number;
 }
 
-const MAX_DPR = 2;
-const LAYERS = 84;
+const MAX_DPR = 1.5;
+const LAYERS = 52;
 const TWIST = 1.25;
 const DRAG = 0.18;
 
@@ -39,22 +39,22 @@ out vec4 o;
 const float LAYERS = ${LAYERS.toFixed(1)};
 const float TWIST = ${TWIST.toFixed(3)};
 const float DRAG = ${DRAG.toFixed(3)};
-const float GAIN = 0.62;
+const float GAIN = 0.78;
 const vec2 CENTRE = vec2(-0.62, 0.24);
 const float TILT = 0.6;
 const float ZOOM = 1.05;
 const float THETA = 2.13;
 const float SHEAR = 0.963;
-const float SHRINK = 0.953;
+const float SHRINK = 0.945;
 const vec2 WARP_FREQ = vec2(0.42, 2.4);
 const vec2 WARP_AMP = vec2(0.13, 0.027);
 const vec2 ASPECT = vec2(2.1, 0.17);
 const float OFFSET = 0.36;
-const float GLOW = 0.0021;
-const float SOFT = 0.0019;
+const float GLOW = 0.0024;
+const float SOFT = 0.0021;
 const float FALLOFF = 0.37;
 const float PHASE = 12.0;
-const float CYCLE = 0.16;
+const float CYCLE = 0.18;
 const float HUE_TRAVEL = 2.0;
 
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
@@ -75,8 +75,8 @@ void main() {
 
   vec3 col = vec3(0.0);
   for (float i = 1.0; i <= LAYERS; i += 1.0) {
-    u.x -= sin(u.y * WARP_FREQ.x + t + i * 0.007) * WARP_AMP.x;
-    u.y -= sin(u.x * WARP_FREQ.y - t + i * 0.02) * WARP_AMP.y;
+    u.x -= sin(u.y * WARP_FREQ.x + t + i * 0.009) * WARP_AMP.x;
+    u.y -= sin(u.x * WARP_FREQ.y - t + i * 0.024) * WARP_AMP.y;
     u = fold * u * SHRINK;
     vec2 q = (u - vec2(OFFSET + breath * 0.1, 0.0)) * ASPECT;
     float g = GLOW / (dot(q, q) + SOFT) * (0.25 + breath * 0.4);
@@ -215,25 +215,42 @@ function createFieldTarget(gl: WebGL2RenderingContext) {
   };
 }
 
+function shouldRunWebGL(): boolean {
+  if (typeof window === 'undefined') return false;
+  const isTouchOrSmall =
+    window.innerWidth < 900 ||
+    window.matchMedia?.('(pointer: coarse)').matches ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return !isTouchOrSmall;
+}
+
 /**
- * Full-viewport WebGL2 Aurora Flow background ported directly from Framer's AuroraFlow shader.
- * Renders flowing luminous cyan-to-cobalt-violet plasma ribbons with pointer swirl & reduced-motion support.
+ * Adaptive AuroraFlow background:
+ * - On desktop (>= 900px fine pointer): runs the optimized WebGL2 AuroraFlow shader with pointer swirl.
+ * - On mobile / touch devices: uses zero-overhead layered CSS aurora gradients so scrolling stays locked at 60-120fps.
  */
 export function AuroraFlowBg({
   background = '#04071d',
   color1 = '#2FD3F2',
-  color2 = '#5B5EFF',
-  speed = 46,
+  color2 = '#6C5CE7',
+  speed = 42,
   size = 105,
   angle = -165,
   hover = 110,
   reach = 260,
-  resolution = 50,
+  resolution = 40,
 }: AuroraFlowBgProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [useCanvas, setUseCanvas] = useState<boolean>(() => shouldRunWebGL());
   const [failed, setFailed] = useState(false);
   const [ctxKey, setCtxKey] = useState(0);
+
+  useEffect(() => {
+    const sync = () => setUseCanvas(shouldRunWebGL());
+    window.addEventListener('resize', sync, { passive: true });
+    return () => window.removeEventListener('resize', sync);
+  }, []);
 
   const cfgRef = useRef({
     background,
@@ -260,6 +277,7 @@ export function AuroraFlowBg({
   };
 
   useEffect(() => {
+    if (!useCanvas) return;
     const canvas = canvasRef.current;
     const root = rootRef.current;
     if (!canvas || !root) return;
@@ -269,7 +287,7 @@ export function AuroraFlowBg({
       alpha: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance',
+      powerPreference: 'default',
     });
 
     if (!gl) {
@@ -325,16 +343,11 @@ export function AuroraFlowBg({
 
     let cw = root.clientWidth || window.innerWidth;
     let ch = root.clientHeight || window.innerHeight;
-    let dirty = true;
     const ro = new ResizeObserver(() => {
       cw = root.clientWidth || 1;
       ch = root.clientHeight || 1;
-      dirty = true;
     });
     ro.observe(root);
-
-    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    const prefersReduced = () => Boolean(mq?.matches);
 
     let mx = cw * 0.5;
     let my = ch * 0.5;
@@ -353,8 +366,7 @@ export function AuroraFlowBg({
 
     const draw = (dt: number) => {
       const v = cfgRef.current;
-      const still = prefersReduced();
-      if (!still) clock = (clock + dt * v.speed) % 3600;
+      clock = (clock + dt * v.speed) % 3600;
 
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       const bw = Math.max(1, Math.round(cw * dpr));
@@ -366,7 +378,7 @@ export function AuroraFlowBg({
 
       target.resize(Math.max(1, Math.round(bw * v.scale)), Math.max(1, Math.round(bh * v.scale)));
 
-      const present = ptr.inside && !still ? 1 : 0;
+      const present = ptr.inside ? 1 : 0;
       if (present && on < 0.02) {
         mx = ptr.tx;
         my = ptr.ty;
@@ -388,7 +400,7 @@ export function AuroraFlowBg({
       const vCap = vLen > 3 ? 3 / vLen : 1;
 
       const c1 = hexToRgb01(v.color1, [0.18, 0.83, 0.95]);
-      const c2 = hexToRgb01(v.color2, [0.36, 0.37, 1.0]);
+      const c2 = hexToRgb01(v.color2, [0.42, 0.36, 0.91]);
       const bg = hexToRgb01(v.background, [0.016, 0.027, 0.114]);
       const bgLum = 0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2];
 
@@ -428,10 +440,6 @@ export function AuroraFlowBg({
       }
       const dt = last < 0 ? 0.016 : clampN((now - last) / 1000, 0, 0.05);
       last = now;
-      if (prefersReduced() && on < 0.01) {
-        if (!dirty) return;
-        dirty = false;
-      }
       draw(dt);
     };
 
@@ -462,7 +470,7 @@ export function AuroraFlowBg({
       gl.deleteProgram(field);
       gl.deleteProgram(finish);
     };
-  }, [ctxKey]);
+  }, [useCanvas, ctxKey]);
 
   return (
     <div
@@ -471,22 +479,30 @@ export function AuroraFlowBg({
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{ background }}
     >
-      {failed ? (
+      {!useCanvas || failed ? (
+        /* Ultra-lightweight zero-GPU-jank CSS Aurora backdrop for mobile & touch devices */
         <div
-          className="absolute inset-0 opacity-65 blur-3xl"
+          className="absolute inset-0"
           style={{
-            background: `radial-gradient(65% 42% at 24% 38%, ${color1} 0%, transparent 72%), radial-gradient(62% 38% at 78% 58%, ${color2} 0%, transparent 72%), radial-gradient(50% 35% at 52% 14%, ${color1} 0%, transparent 76%)`,
+            background: `
+              radial-gradient(88% 46% at 78% 8%, rgba(47, 211, 242, 0.30) 0%, rgba(16, 62, 198, 0.14) 48%, transparent 76%),
+              radial-gradient(82% 44% at 14% 34%, rgba(108, 92, 231, 0.34) 0%, rgba(34, 48, 168, 0.12) 52%, transparent 78%),
+              radial-gradient(84% 44% at 86% 64%, rgba(47, 211, 242, 0.24) 0%, rgba(28, 72, 210, 0.10) 52%, transparent 78%),
+              radial-gradient(90% 48% at 24% 92%, rgba(108, 92, 231, 0.28) 0%, transparent 74%),
+              linear-gradient(180deg, #04071d 0%, #060e36 48%, #040822 100%)
+            `,
           }}
         />
       ) : (
         <canvas ref={canvasRef} className="block h-full w-full" />
       )}
-      {/* Subtle dark midnight readability vignette preserving the aurora glow */}
+
+      {/* Subtle readability vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 85% 75% at 50% 40%, rgba(3, 8, 34, 0.14) 0%, rgba(2, 5, 24, 0.56) 100%)',
+            'radial-gradient(ellipse 85% 75% at 50% 40%, rgba(3, 8, 34, 0.12) 0%, rgba(2, 5, 24, 0.50) 100%)',
         }}
       />
     </div>

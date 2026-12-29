@@ -110,15 +110,15 @@ export function LiquidGlassNavbar({
       >
         <LiquidGlass
           radius={999}
-          bezel={20}
-          refraction={56}
-          dispersion={0.07}
-          blur={4}
-          saturation={195}
-          tint="rgba(11, 18, 48, 0.36)"
+          bezel={18}
+          refraction={48}
+          dispersion={0.05}
+          blur={8}
+          saturation={185}
+          tint="rgba(11, 18, 48, 0.52)"
           className="overflow-visible"
           contentClassName={`relative flex items-center justify-between gap-2 px-3 sm:px-4 transition-[height] duration-300 ${
-            scrolled ? 'h-[54px]' : 'h-[62px]'
+            scrolled ? 'h-[50px] sm:h-[54px]' : 'h-[52px] sm:h-[60px]'
           }`}
         >
           {/* Brand Pill */}
@@ -237,14 +237,14 @@ export function LiquidGlassNavbar({
         {mobileOpen && (
           <div className="mt-2.5 lg:hidden">
             <LiquidGlass
-              radius={24}
-              bezel={20}
-              refraction={44}
-              dispersion={0.05}
+              radius={22}
+              bezel={18}
+              refraction={0}
+              dispersion={0}
               blur={12}
-              saturation={190}
-              tint="rgba(9, 15, 44, 0.72)"
-              contentClassName="p-3"
+              saturation={160}
+              tint="rgba(9, 15, 44, 0.86)"
+              contentClassName="p-2.5"
             >
               <ul className="grid grid-cols-2 gap-1.5">
                 {NAV_ITEMS.map((item) => {

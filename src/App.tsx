@@ -31,6 +31,16 @@ import { PriceListSection } from './components/PriceListSection';
 import { OrderCalculator } from './components/OrderCalculator';
 import { OrderPreviewDialog } from './components/OrderPreviewDialog';
 
+const MOBILE_FILTERS: { id: CategoryId | 'all'; label: string }[] = [
+  { id: 'all', label: 'Semua' },
+  { id: 'desain', label: 'Desain' },
+  { id: 'infografis', label: 'Infografis' },
+  { id: 'presentasi', label: 'PPT' },
+  { id: 'landing-page', label: 'Web' },
+  { id: 'undangan-digital', label: 'Undangan' },
+  { id: 'mlbb', label: 'MLBB' },
+];
+
 export default function App() {
   const [activeFilter, setActiveFilter] = useState<CategoryId | 'all'>('all');
 
@@ -68,7 +78,6 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string>('');
   const [isCalcVisible, setIsCalcVisible] = useState<boolean>(false);
 
-  // Auto-hide the floating bottom bar while the user is already inside #kalkulator
   useEffect(() => {
     const calcEl = document.getElementById('kalkulator');
     if (!calcEl) return;
@@ -84,7 +93,7 @@ export default function App() {
     setToastMessage(msg);
     window.setTimeout(() => {
       setToastMessage((current) => (current === msg ? '' : current));
-    }, 3200);
+    }, 3000);
   }, []);
 
   const handleCopyMessage = useCallback(
@@ -247,19 +256,19 @@ export default function App() {
 
   return (
     <div id="top" className="relative min-h-dvh overflow-x-clip">
-      {/* Live WebGL2 AuroraFlow Animated Shader Background */}
+      {/* Adaptive AuroraFlow Background (WebGL2 on desktop, zero-jank CSS on mobile) */}
       <AuroraFlowBg
         background="#04071d"
         color1="#2FD3F2"
         color2="#6C5CE7"
-        speed={44}
+        speed={40}
         size={105}
         angle={-165}
-        hover={115}
-        reach={260}
+        hover={105}
+        reach={250}
       />
 
-      {/* Floating Optical Liquid Glass Pill Navbar */}
+      {/* Floating Liquid Glass Pill Navbar */}
       <LiquidGlassNavbar
         activeFilter={activeFilter}
         onSelectFilter={setActiveFilter}
@@ -267,38 +276,41 @@ export default function App() {
       />
 
       {/* Main Centered Container */}
-      <div className="relative z-10 mx-auto max-w-[1040px] px-4 pb-32 pt-6 sm:px-6 sm:pt-10">
-        {/* HERO HEADER: Iconic "PRICE [LIST]" + Liquid Glass Pill & Order Arrow */}
-        <section aria-label="Header Price List" className="mb-10 sm:mb-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 sm:flex-nowrap">
-            <h1 className="price-wordmark text-[3.3rem] uppercase sm:text-[5.5rem] md:text-[6.8rem]">
+      <div className="relative z-10 mx-auto max-w-[1040px] px-3.5 pb-28 pt-5 sm:px-6 sm:pt-9">
+        {/* HERO HEADER: Compact & sharp on mobile, bold showcase on desktop */}
+        <section aria-label="Header Price List" className="mb-6 sm:mb-10">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="price-wordmark text-[2.65rem] uppercase sm:text-[5rem] md:text-[6.2rem]">
               PRICE
             </h1>
 
-            {/* Liquid Glass "LIST" Badge with real convex refraction */}
             <LiquidGlass
               radius={999}
-              bezel={22}
-              refraction={52}
-              dispersion={0.07}
-              blur={4}
-              saturation={200}
+              bezel={20}
+              refraction={48}
+              dispersion={0.05}
+              blur={6}
+              saturation={190}
               tint="radial-gradient(120% 130% at 50% 35%, rgba(43, 128, 255, 0.55) 0%, rgba(16, 69, 216, 0.45) 55%, rgba(9, 36, 136, 0.52) 100%)"
               interactive
-              contentClassName="flex items-center justify-center px-8 py-2.5 sm:px-12 sm:py-3.5"
+              contentClassName="flex items-center justify-center px-5 py-1.5 sm:px-11 sm:py-3"
               style={{
-                boxShadow: '0 0 42px rgba(47, 155, 255, 0.55)',
+                boxShadow: '0 0 32px rgba(47, 155, 255, 0.45)',
               }}
             >
-              <span className="font-['Unbounded'] text-lg font-extrabold tracking-[0.16em] text-white sm:text-2xl">
+              <span className="font-['Unbounded'] text-sm font-extrabold tracking-[0.14em] text-white sm:text-2xl">
                 LIST
               </span>
             </LiquidGlass>
           </div>
 
-          {/* Direct Order Connector Row matching "Заказать дизайн ────→ @Handle" */}
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm sm:mt-5 sm:gap-4 sm:text-base">
-            <span className="font-medium tracking-wide text-sky-100/95 drop-shadow">
+          <p className="mt-2.5 text-xs leading-relaxed text-sky-100/80 sm:hidden">
+            {BRAND_CONFIG.brandName} | {BRAND_CONFIG.tagline}
+          </p>
+
+          {/* Action Row: Clean 2-col grid on mobile, sleek arrow connector on desktop */}
+          <div className="mt-3.5 sm:mt-5 sm:flex sm:items-center sm:gap-4">
+            <span className="hidden text-sm font-medium tracking-wide text-sky-100/95 sm:inline sm:text-base">
               Order jasa sekarang
             </span>
 
@@ -311,42 +323,67 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
               <a
                 href={buildWhatsAppUrl(quickContactMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-emerald-300/45 bg-emerald-500/20 px-4 py-1.5 text-xs font-bold text-emerald-100 backdrop-blur-md transition hover:bg-emerald-500/32 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-emerald-300/45 bg-emerald-500/20 px-4 py-2 text-xs font-bold text-emerald-100 transition hover:bg-emerald-500/32 sm:rounded-full sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
               </a>
 
               <a
                 href="#kalkulator"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-sky-200/55 bg-blue-600/40 px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_0_24px_rgba(47,160,255,0.45)] backdrop-blur-md transition hover:bg-blue-500/50 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-sky-200/55 bg-blue-600/45 px-4 py-2 text-xs font-bold text-white shadow-[0_0_20px_rgba(47,160,255,0.38)] transition hover:bg-blue-500/55 sm:rounded-full sm:text-sm"
               >
-                <Calculator className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
-                Kalkulator
-                <ArrowDown className="h-3.5 w-3.5 text-cyan-200" aria-hidden="true" />
+                <Calculator className="h-3.5 w-3.5 shrink-0 text-cyan-200" aria-hidden="true" />
+                <span>Kalkulator</span>
+                <ArrowDown className="h-3.5 w-3.5 shrink-0 text-cyan-200" aria-hidden="true" />
               </a>
             </div>
           </div>
+
+          {/* Fast 1-Tap Horizontal Category Pills on Mobile/Tablet (< 1024px) */}
+          <nav
+            aria-label="Filter cepat kategori layanan"
+            className="no-scrollbar mt-4 flex items-center gap-2 overflow-x-auto pb-1 lg:hidden"
+          >
+            {MOBILE_FILTERS.map((f) => {
+              const active = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveFilter(f.id)}
+                  aria-pressed={active}
+                  className={`min-h-[38px] shrink-0 rounded-full border px-3.5 text-xs font-bold transition ${
+                    active
+                      ? 'border-sky-300 bg-sky-400/25 text-white shadow-[0_0_14px_rgba(56,189,248,0.35)]'
+                      : 'border-white/15 bg-white/6 text-sky-100/80 active:bg-white/12'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </nav>
         </section>
 
         {/* MAIN CONTENT */}
-        <main className="space-y-12">
-          {/* The 5 Zigzag Side-by-Side Liquid Glass Price List Cards */}
+        <main className="space-y-8 sm:space-y-12">
+          {/* Clean 6-Card Liquid Glass Price List Grid (No heavy photo cards) */}
           <PriceListSection
             activeFilter={activeFilter}
             selectedItemIds={selectedPriceIds}
             onSelectPriceItem={handleSelectPriceItem}
           />
 
-          {/* Compact Liquid Glass Trust Strip */}
+          {/* Compact Trust Strip */}
           <section
             aria-label="Keunggulan layanan"
-            className="grid grid-cols-1 gap-3.5 pt-2 sm:grid-cols-3"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4"
           >
             {[
               {
@@ -362,25 +399,25 @@ export default function App() {
               {
                 Icon: Clock,
                 title: 'Proses Cepat & Transparan',
-                desc: 'Tersedia opsi Express 24 jam + update progres real-time via chat.',
+                desc: 'Tersedia opsi Express 24 jam dan update progres langsung via chat.',
               },
             ].map(({ Icon, title, desc }) => (
               <LiquidGlass
                 key={title}
-                radius={22}
-                bezel={18}
-                refraction={34}
-                dispersion={0.04}
+                radius={20}
+                bezel={16}
+                refraction={28}
+                dispersion={0}
                 blur={6}
-                saturation={180}
-                tint="rgba(11, 20, 56, 0.36)"
-                contentClassName="flex items-start gap-3 p-4"
+                saturation={165}
+                tint="rgba(11, 20, 56, 0.42)"
+                contentClassName="flex items-start gap-3 p-3.5 sm:p-4"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-sky-400/20 text-cyan-200">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-sky-400/20 text-cyan-200 sm:h-9 sm:w-9">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{title}</h3>
+                  <h3 className="text-[13.5px] font-bold text-white sm:text-sm">{title}</h3>
                   <p className="mt-0.5 text-xs leading-relaxed text-sky-100/80">{desc}</p>
                 </div>
               </LiquidGlass>
@@ -442,7 +479,7 @@ export default function App() {
         </main>
 
         {/* Clean Minimal Footer */}
-        <footer className="mt-14 border-t border-white/15 pt-7 text-center text-xs text-sky-100/80">
+        <footer className="mt-12 border-t border-white/15 pt-6 text-center text-xs text-sky-100/80">
           <p className="font-['Unbounded'] text-sm font-extrabold tracking-wider text-sky-200">
             {BRAND_CONFIG.brandName}
           </p>
@@ -453,52 +490,53 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Floating Sticky Liquid Glass Estimator Bar when browsing cards above calculator */}
+      {/* Compact Single-Row Floating Sticky Estimator Bar */}
       {cart.length > 0 && !isCalcVisible && (
         <aside
           aria-label="Ringkasan cepat paket terpilih"
-          className="fixed inset-x-0 bottom-3 z-40 mx-auto max-w-[920px] px-4"
+          className="fixed inset-x-0 bottom-3 z-40 mx-auto max-w-[920px] px-3 sm:px-4"
         >
           <LiquidGlass
-            radius={22}
-            bezel={20}
-            refraction={48}
-            dispersion={0.06}
-            blur={8}
-            saturation={195}
-            tint="rgba(10, 18, 54, 0.58)"
-            contentClassName="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+            radius={20}
+            bezel={18}
+            refraction={38}
+            dispersion={0}
+            blur={10}
+            saturation={175}
+            tint="rgba(10, 18, 54, 0.78)"
+            contentClassName="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3"
           >
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/25 font-['Unbounded'] text-sm font-black text-cyan-200">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-400/25 font-['Unbounded'] text-xs font-black text-cyan-200 sm:h-9 sm:w-9 sm:text-sm">
                 {cart.length}
               </span>
-              <div>
-                <p className="text-[11px] font-medium text-sky-100/80">
-                  Paket dipilih ({speed === 'express' ? 'Express +25%' : 'Reguler'})
+              <div className="min-w-0">
+                <p className="truncate text-[10.5px] font-medium text-sky-100/75 sm:text-[11px]">
+                  {speed === 'express' ? 'Express +25%' : 'Total Estimasi'}
                 </p>
-                <p className="font-['Montserrat'] text-base font-extrabold text-white">
-                  Total {formatIDR(cartTotals.grandTotal)}
+                <p className="truncate font-['Montserrat'] text-sm font-extrabold text-white sm:text-base">
+                  {formatIDR(cartTotals.grandTotal)}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() =>
                   setPreviewState({ open: true, items: cart, message: cartMessage })
                 }
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 text-xs font-bold text-sky-100 hover:bg-white/18"
+                aria-label="Preview pesan order"
+                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-2.5 text-xs font-bold text-sky-100 hover:bg-white/18 sm:min-h-[42px] sm:px-3"
               >
                 <Eye className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-                Preview
+                <span className="hidden sm:inline">Preview</span>
               </button>
               <a
                 href="#kalkulator"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 text-xs font-extrabold text-slate-950 shadow-[0_0_20px_rgba(47,211,242,0.5)] hover:brightness-110"
+                className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-3.5 text-xs font-extrabold text-slate-950 shadow-[0_0_16px_rgba(47,211,242,0.4)] hover:brightness-110 sm:min-h-[42px] sm:px-4"
               >
-                Lanjut Order →
+                Order →
               </a>
             </div>
           </LiquidGlass>
@@ -519,10 +557,10 @@ export default function App() {
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed right-4 top-20 z-50"
+        className="pointer-events-none fixed inset-x-3 top-20 z-50 flex justify-end sm:inset-x-auto sm:right-4"
       >
         {toastMessage && (
-          <div className="flex items-center gap-2 rounded-xl border border-white/30 bg-[#0a164a]/88 px-4 py-2.5 text-xs font-semibold text-sky-100 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+          <div className="flex items-center gap-2 rounded-xl border border-white/30 bg-[#0a164a]/92 px-3.5 py-2 text-xs font-semibold text-sky-100 shadow-[0_12px_28px_rgba(0,0,0,0.6)] backdrop-blur-md">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>

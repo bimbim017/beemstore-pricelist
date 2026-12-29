@@ -312,14 +312,14 @@ export function OrderCalculator({
       className="scroll-mt-24 pt-6"
     >
       <LiquidGlass
-        radius={30}
-        bezel={28}
-        refraction={38}
-        dispersion={0.045}
+        radius={26}
+        bezel={24}
+        refraction={32}
+        dispersion={0}
         blur={8}
-        saturation={185}
-        tint="rgba(12, 18, 52, 0.42)"
-        contentClassName="p-5 sm:p-8"
+        saturation={175}
+        tint="rgba(12, 18, 52, 0.48)"
+        contentClassName="p-4 sm:p-7"
       >
         {/* Section Header */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-sky-300/20 pb-5">
@@ -360,7 +360,7 @@ export function OrderCalculator({
                 <legend className="mb-2.5 text-xs font-bold uppercase tracking-widest text-sky-200/80">
                   1. Pilih Kategori Layanan
                 </legend>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+                <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
                   {CATEGORY_TABS.map(({ id, label, Icon }) => {
                     const active = calc.activeCategory === id;
                     return (

@@ -14,8 +14,7 @@ const mapCache = new Map<string, string>();
 
 /**
  * Generates an SDF convex-lens displacement map for a rounded rectangle.
- * Flat in the interior, refracting progressively harder toward the glass bezel rim
- * (matching the optical engine of both LiquidGlassNavbar & withLiquidGlass).
+ * Flat in the interior, refracting progressively harder toward the glass bezel rim.
  */
 function buildLensDisplacementMap(
   w: number,
@@ -24,7 +23,7 @@ function buildLensDisplacementMap(
   bezel: number,
   curve = 1.75
 ): string {
-  const scale = Math.min(1, 300 / Math.max(w, h, 1));
+  const scale = Math.min(1, 260 / Math.max(w, h, 1));
   const cw = Math.max(4, Math.round(w * scale));
   const ch = Math.max(4, Math.round(h * scale));
   const r = Math.min(radius * scale, cw / 2, ch / 2);
@@ -81,16 +80,21 @@ function buildLensDisplacementMap(
 
   ctx.putImageData(img, 0, 0);
   const url = canvas.toDataURL('image/png');
-  if (mapCache.size > 64) mapCache.clear();
+  if (mapCache.size > 48) mapCache.clear();
   mapCache.set(key, url);
   return url;
 }
 
-/** SVG filters inside backdrop-filter work natively in Chromium desktop/Android browsers. */
-function supportsSvgBackdrop(): boolean {
-  if (typeof navigator === 'undefined') return false;
+/**
+ * Enable expensive SVG backdrop refraction only on desktop Chromium (fine pointer, >= 1024px).
+ * Mobile / touch devices stay on pure fast CSS glass so scrolling remains silky smooth.
+ */
+function supportsDesktopSvgBackdrop(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  if (window.innerWidth < 1024) return false;
+  if (window.matchMedia?.('(pointer: coarse)').matches) return false;
   const ua = navigator.userAgent;
-  return /(Chrome|Chromium|Edg)\//.test(ua) && !/CriOS|FxiOS|OPT\//.test(ua);
+  return /(Chrome|Chromium|Edg)\//.test(ua) && !/Android|Mobile|CriOS|FxiOS|OPT\//.test(ua);
 }
 
 interface LiquidGlassProps {
@@ -109,22 +113,21 @@ interface LiquidGlassProps {
 }
 
 /**
- * Authentic iOS 26/27 Liquid Glass Surface:
- * - Real convex-lens bezel refraction via SVG <feDisplacementMap> + RGB chromatic aberration on Chromium
- * - Crisp fallback blur + saturation on Safari/Firefox
- * - Prismatic cyan/magenta rim reflections + cursor-following liquid specular border & soft internal sheen
+ * Adaptive Liquid Glass Surface:
+ * - Desktop Chromium: full convex-lens SVG bezel refraction + prismatic highlights + pointer glow.
+ * - Mobile / Safari / Firefox: ultra-lightweight pure CSS liquid glass (no SVG displacement overhead).
  */
 export function LiquidGlass({
   children,
   className = '',
   contentClassName = '',
-  radius = 28,
-  bezel = 26,
-  refraction = 46,
-  dispersion = 0.055,
-  blur = 5,
-  saturation = 180,
-  tint = 'rgba(13, 21, 56, 0.34)',
+  radius = 24,
+  bezel = 24,
+  refraction = 42,
+  dispersion = 0,
+  blur = 6,
+  saturation = 175,
+  tint = 'rgba(13, 21, 56, 0.42)',
   interactive = false,
   style,
 }: LiquidGlassProps) {
@@ -136,10 +139,14 @@ export function LiquidGlass({
   const [canRefract, setCanRefract] = useState(false);
 
   useEffect(() => {
-    setCanRefract(supportsSvgBackdrop());
+    const sync = () => setCanRefract(supportsDesktopSvgBackdrop());
+    sync();
+    window.addEventListener('resize', sync, { passive: true });
+    return () => window.removeEventListener('resize', sync);
   }, []);
 
   useLayoutEffect(() => {
+    if (!canRefract || refraction <= 0) return;
     const el = wrapRef.current;
     if (!el) return;
     const measure = () => {
@@ -152,21 +159,21 @@ export function LiquidGlass({
     let timer: number | undefined;
     const ro = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(measure, 90);
+      timer = window.setTimeout(measure, 110);
     });
     ro.observe(el);
     return () => {
       window.clearTimeout(timer);
       ro.disconnect();
     };
-  }, []);
+  }, [canRefract, refraction]);
 
   useEffect(() => {
     if (!canRefract || refraction <= 0 || size.w < 12 || size.h < 12) return;
     const effBezel = Math.min(bezel, Math.min(size.w, size.h) * 0.42);
     const t = window.setTimeout(() => {
       setMapUrl(buildLensDisplacementMap(size.w, size.h, radius, effBezel, 1.75));
-    }, mapUrl ? 70 : 0);
+    }, mapUrl ? 80 : 0);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canRefract, refraction, size.w, size.h, radius, bezel]);
@@ -189,10 +196,12 @@ export function LiquidGlass({
 
   const active = canRefract && refraction > 0 && Boolean(mapUrl) && size.w > 0 && size.h > 0;
   const effBezel = Math.min(bezel, Math.min(size.w || 100, size.h || 100) * 0.42);
-  const scale = Math.min(refraction, effBezel * 1.65) * 1.9;
+  const scale = Math.min(refraction, effBezel * 1.65) * 1.85;
+
+  // Lightweight CSS blur on mobile (capped at 10px), full optical filter on desktop Chromium
   const backdropValue = active
     ? `url(#${uid}) blur(${blur}px) saturate(${saturation}%)`
-    : `blur(${Math.max(blur, 14)}px) saturate(${saturation}%)`;
+    : `blur(${Math.min(Math.max(blur, 8), 12)}px) saturate(145%)`;
 
   const svgFilterPortal =
     active && typeof document !== 'undefined'
@@ -292,7 +301,6 @@ export function LiquidGlass({
       className={`liquid-glass-shell relative ${interactive ? 'liquid-glass-interactive' : ''} ${className}`}
       style={{ borderRadius: radius, ...style }}
     >
-      {/* Optical refracting backdrop + specular rim layer */}
       <div
         ref={glassRef}
         aria-hidden="true"
@@ -305,7 +313,6 @@ export function LiquidGlass({
         }}
       />
 
-      {/* Crisp foreground content */}
       <div className={`relative z-10 ${contentClassName}`}>{children}</div>
 
       {svgFilterPortal}
