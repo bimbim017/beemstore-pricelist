@@ -125,9 +125,9 @@ export function LiquidGlass({
   bezel = 24,
   refraction = 42,
   dispersion = 0,
-  blur = 6,
-  saturation = 175,
-  tint = 'rgba(13, 21, 56, 0.42)',
+  blur = 8,
+  saturation = 150,
+  tint = 'rgba(248, 250, 252, 0.84)',
   interactive = false,
   style,
 }: LiquidGlassProps) {

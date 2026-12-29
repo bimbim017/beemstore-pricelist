@@ -88,29 +88,27 @@ export function LiquidGlassNavbar({
         <LiquidGlass
           radius={999}
           bezel={18}
-          refraction={44}
-          dispersion={0.04}
-          blur={8}
-          saturation={175}
-          tint="rgba(7, 15, 44, 0.56)"
+          refraction={36}
+          dispersion={0}
+          blur={12}
+          saturation={145}
+          tint="rgba(255, 255, 255, 0.84)"
           className="overflow-visible"
           contentClassName={`relative flex items-center justify-between gap-2 px-4 transition-[height] duration-300 ${
             scrolled ? 'h-[48px] sm:h-[52px]' : 'h-[50px] sm:h-[56px]'
           }`}
         >
-          {/* Clean Typographic Wordmark */}
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               handleSelect('all');
             }}
-            className="shrink-0 font-['Unbounded'] text-xs font-extrabold tracking-wide text-white sm:text-[13px]"
+            className="shrink-0 font-['Unbounded'] text-xs font-extrabold tracking-wide text-slate-900 sm:text-[13px]"
           >
-            beem<span className="text-sky-300">Store</span>
+            beem<span className="text-blue-600">Store</span>
           </a>
 
-          {/* Desktop Center Gliding Liquid Lens Links */}
           <ul
             ref={listRef}
             onPointerLeave={() => setHoverIdx(-1)}
@@ -131,8 +129,8 @@ export function LiquidGlassNavbar({
                     aria-current={isCurrent ? 'page' : undefined}
                     className={`flex h-[36px] items-center rounded-full px-3 text-xs font-medium transition-colors ${
                       isCurrent || hoverIdx === idx
-                        ? 'text-white'
-                        : 'text-slate-300/80 hover:text-white'
+                        ? 'font-semibold text-slate-950'
+                        : 'text-slate-600 hover:text-slate-950'
                     }`}
                   >
                     {item.label}
@@ -152,23 +150,21 @@ export function LiquidGlassNavbar({
             />
           </ul>
 
-          {/* Single Clean Calculator / Order CTA */}
           <a
             href="#kalkulator"
-            className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-bold text-[#040a24] transition hover:bg-sky-100 sm:h-[36px] sm:px-4"
+            className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-slate-900 px-3.5 text-xs font-bold text-white transition hover:bg-blue-700 sm:h-[36px] sm:px-4"
           >
             <span>Hitung Harga</span>
             {cartCount > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1554ff] px-1 text-[10px] font-extrabold text-white">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] font-extrabold text-white">
                 {cartCount}
               </span>
             )}
           </a>
 
-          {/* Subtle scroll progress hairline */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-7 right-7 h-[1.5px] origin-left rounded-full bg-sky-300/70"
+            className="pointer-events-none absolute bottom-0 left-7 right-7 h-[1.5px] origin-left rounded-full bg-blue-600/60"
             style={{ transform: `scaleX(${scrollProgress})` }}
           />
         </LiquidGlass>

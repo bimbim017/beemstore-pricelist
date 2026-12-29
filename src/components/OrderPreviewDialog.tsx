@@ -17,12 +17,6 @@ interface OrderPreviewDialogProps {
   onCopy: (text: string, label?: string) => void;
 }
 
-/**
- * Native <dialog> modal built per Modern Web Guidance:
- * - Uses showModal() for top-layer rendering, inert page, focus containment, and Esc dismissal
- * - Progressive enhancement closedby="any" + bounding-box pointerdown/pointerup fallback
- * - Resets dialog.returnValue on close
- */
 export function OrderPreviewDialog({
   open,
   onClose,
@@ -44,7 +38,6 @@ export function OrderPreviewDialog({
     }
   }, [open]);
 
-  // Light-dismiss fallback when <dialog closedby="any"> is unsupported
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
@@ -97,15 +90,15 @@ export function OrderPreviewDialog({
       className="order-dialog"
     >
       <div className="p-5 sm:p-6">
-        <div className="mb-4 flex items-start justify-between gap-3 border-b border-sky-300/20 pb-3.5">
+        <div className="mb-4 flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
           <div>
             <h1
               id="order-preview-title"
-              className="font-['Montserrat'] text-lg font-extrabold tracking-wide text-sky-200"
+              className="font-['Montserrat'] text-lg font-extrabold tracking-wide text-slate-900"
             >
-              Preview Format Pesan Order
+              Preview Format Pesan
             </h1>
-            <p className="mt-0.5 text-xs text-slate-300/80">
+            <p className="mt-0.5 text-xs text-slate-500">
               Pesan ini otomatis terisi saat Anda klik tombol WhatsApp.
             </p>
           </div>
@@ -116,20 +109,20 @@ export function OrderPreviewDialog({
               value="close"
               autoFocus
               aria-label="Tutup preview pesan"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-300/25 bg-white/5 text-slate-200 transition hover:bg-white/15 hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-950"
             >
               <X className="h-4 w-4" />
             </button>
           </form>
         </div>
 
-        <pre className="max-h-[45dvh] overflow-y-auto whitespace-pre-wrap rounded-xl border border-sky-300/20 bg-[#040822] p-4 font-mono text-xs leading-relaxed text-sky-100">
+        <pre className="max-h-[45dvh] overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800">
           {message}
         </pre>
 
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-sky-300/20 bg-sky-400/10 px-4 py-2.5">
-          <span className="text-xs font-semibold text-sky-100">Total Estimasi</span>
-          <span className="font-['Unbounded'] text-base font-black text-sky-300">
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-2.5">
+          <span className="text-xs font-semibold text-slate-700">Total Estimasi</span>
+          <span className="font-['Unbounded'] text-base font-black text-blue-700">
             {formatIDR(totals.grandTotal)}
           </span>
         </div>
@@ -139,7 +132,7 @@ export function OrderPreviewDialog({
             href={buildWhatsAppUrl(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
+            className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition hover:bg-emerald-700"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Kirim via WhatsApp
@@ -147,7 +140,7 @@ export function OrderPreviewDialog({
           <button
             type="button"
             onClick={() => onCopy(message)}
-            className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-sky-300/30 bg-white/8 px-3 text-xs font-bold text-sky-100 transition hover:bg-white/15"
+            className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
           >
             <Copy className="h-4 w-4" aria-hidden="true" />
             Salin Teks

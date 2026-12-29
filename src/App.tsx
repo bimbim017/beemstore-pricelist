@@ -15,7 +15,6 @@ import {
   type PriceItem,
   type SpeedOption,
 } from './data/services';
-import { AuroraFlowBg } from './components/AuroraFlowBg';
 import { LiquidGlass } from './components/LiquidGlass';
 import { LiquidGlassNavbar } from './components/LiquidGlassNavbar';
 import { PriceListSection } from './components/PriceListSection';
@@ -35,7 +34,6 @@ const MOBILE_FILTERS: { id: CategoryId | 'all'; label: string }[] = [
 export default function App() {
   const [activeFilter, setActiveFilter] = useState<CategoryId | 'all'>('all');
 
-  // Calculator state synced with Price List selections
   const [activeCategory, setActiveCategory] = useState<CategoryId>('desain');
   const [desainItemId, setDesainItemId] = useState<string>(DESAIN_ITEMS[0].id);
   const [desainQty, setDesainQty] = useState<number>(1);
@@ -51,7 +49,6 @@ export default function App() {
   const [mlbbCount, setMlbbCount] = useState<number>(5);
   const [mlbbReqHero, setMlbbReqHero] = useState<boolean>(false);
 
-  // Cart & order brief state
   const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedPriceIds, setSelectedPriceIds] = useState<Set<string>>(new Set());
   const [speed, setSpeed] = useState<SpeedOption>('reguler');
@@ -242,65 +239,34 @@ export default function App() {
   const quickContactMessage = `Halo admin ${BRAND_CONFIG.brandName}, saya mau order jasa.`;
 
   return (
-    <div id="top" className="relative min-h-dvh overflow-x-clip">
-      {/* Pure Midnight Cobalt & Ice-Blue Aurora Background */}
-      <AuroraFlowBg
-        background="#020618"
-        color1="#4CC3FF"
-        color2="#1649E8"
-        speed={34}
-        size={108}
-        angle={-165}
-        hover={95}
-        reach={250}
-      />
-
-      {/* Minimal Floating Liquid Glass Navbar */}
+    <div id="top" className="min-h-dvh overflow-x-clip bg-white text-slate-900">
       <LiquidGlassNavbar
         activeFilter={activeFilter}
         onSelectFilter={setActiveFilter}
         cartCount={cart.length}
       />
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto max-w-[960px] px-4 pb-28 pt-6 sm:px-6 sm:pt-10">
-        {/* Editorial Hero faithful to the poster composition */}
+      <div className="mx-auto max-w-[960px] px-4 pb-28 pt-6 sm:px-6 sm:pt-10">
+        {/* Clean Light Editorial Hero */}
         <section aria-label="Header Price List" className="mb-7 sm:mb-10">
           <div className="flex items-center justify-between gap-3">
             <h1 className="price-wordmark text-[2.7rem] uppercase sm:text-[5rem] md:text-[6.2rem]">
               PRICE
             </h1>
 
-            <LiquidGlass
-              radius={999}
-              bezel={20}
-              refraction={44}
-              dispersion={0.04}
-              blur={6}
-              saturation={180}
-              tint="radial-gradient(120% 130% at 50% 35%, rgba(35, 112, 255, 0.52) 0%, rgba(15, 58, 196, 0.44) 55%, rgba(9, 32, 120, 0.50) 100%)"
-              interactive
-              contentClassName="flex items-center justify-center px-6 py-1.5 sm:px-11 sm:py-3"
-              style={{
-                boxShadow: '0 0 28px rgba(35, 118, 255, 0.36)',
-              }}
-            >
+            <div className="flex items-center justify-center rounded-full bg-gradient-to-b from-blue-600 to-blue-700 px-6 py-1.5 shadow-[0_10px_28px_-8px_rgba(37,99,235,0.5)] sm:px-11 sm:py-3">
               <span className="font-['Unbounded'] text-sm font-extrabold tracking-[0.14em] text-white sm:text-2xl">
                 LIST
               </span>
-            </LiquidGlass>
+            </div>
           </div>
 
-          {/* Direct Order Line matching the poster arrow connector */}
           <div className="mt-4 flex items-center gap-3 text-xs sm:mt-5 sm:gap-4 sm:text-sm">
-            <span className="shrink-0 font-medium text-slate-300">Order WhatsApp</span>
+            <span className="shrink-0 font-medium text-slate-600">Order WhatsApp</span>
 
-            <div
-              className="h-[1px] flex-1 bg-gradient-to-r from-sky-300/60 to-sky-200/80"
-              aria-hidden="true"
-            >
+            <div className="h-[1px] flex-1 bg-slate-300" aria-hidden="true">
               <div className="relative h-full w-full">
-                <span className="absolute -right-0.5 -top-[3.5px] h-2 w-2 rotate-45 border-r border-t border-sky-200" />
+                <span className="absolute -right-0.5 -top-[3.5px] h-2 w-2 rotate-45 border-r border-t border-slate-400" />
               </div>
             </div>
 
@@ -308,18 +274,17 @@ export default function App() {
               href={buildWhatsAppUrl(quickContactMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 font-semibold text-white transition hover:border-sky-300/60 hover:bg-white/12"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-900 shadow-xs transition hover:border-blue-400 hover:bg-slate-50"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <MessageCircle className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
               <span>{BRAND_CONFIG.whatsappDisplay}</span>
             </a>
           </div>
 
-          <p className="mt-2.5 text-xs text-slate-400">
+          <p className="mt-2.5 text-xs text-slate-500">
             Ketuk item mana saja untuk langsung hitung estimasi order.
           </p>
 
-          {/* Clean Monochrome 1-Tap Filter Strip for Mobile/Tablet (< 1024px) */}
           <nav
             aria-label="Filter kategori layanan"
             className="no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto pb-1 lg:hidden"
@@ -334,8 +299,8 @@ export default function App() {
                   aria-pressed={active}
                   className={`min-h-[36px] shrink-0 rounded-full border px-3.5 text-xs font-semibold transition ${
                     active
-                      ? 'border-white bg-white text-[#040a24]'
-                      : 'border-white/12 bg-white/[0.05] text-slate-300 active:bg-white/12'
+                      ? 'border-slate-900 bg-slate-900 text-white'
+                      : 'border-slate-200 bg-slate-100/80 text-slate-700 active:bg-slate-200'
                   }`}
                 >
                   {f.label}
@@ -345,7 +310,6 @@ export default function App() {
           </nav>
         </section>
 
-        {/* MAIN CONTENT: Price List straight into Calculator (no filler trust boxes) */}
         <main className="space-y-8 sm:space-y-10">
           <PriceListSection
             activeFilter={activeFilter}
@@ -406,10 +370,9 @@ export default function App() {
           />
         </main>
 
-        {/* Minimal Footer */}
-        <footer className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
-          <p className="font-['Unbounded'] text-xs font-bold tracking-wide text-white">
-            beem<span className="text-sky-300">Store</span>
+        <footer className="mt-12 border-t border-slate-200 pt-6 text-center text-xs text-slate-500">
+          <p className="font-['Unbounded'] text-xs font-bold tracking-wide text-slate-900">
+            beem<span className="text-blue-600">Store</span>
           </p>
           <p className="mt-1.5">
             {BRAND_CONFIG.operatingHours} | WhatsApp {BRAND_CONFIG.whatsappDisplay}
@@ -417,7 +380,7 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Compact Single-Row Floating Summary Bar */}
+      {/* Compact Light Floating Summary Bar */}
       {cart.length > 0 && !isCalcVisible && (
         <aside
           aria-label="Ringkasan paket terpilih"
@@ -426,18 +389,18 @@ export default function App() {
           <LiquidGlass
             radius={20}
             bezel={16}
-            refraction={32}
+            refraction={24}
             dispersion={0}
-            blur={10}
-            saturation={165}
-            tint="rgba(7, 15, 44, 0.84)"
+            blur={12}
+            saturation={145}
+            tint="rgba(255, 255, 255, 0.92)"
             contentClassName="flex items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4"
           >
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white font-['Unbounded'] text-xs font-black text-[#040a24]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-['Unbounded'] text-xs font-black text-white">
                 {cart.length}
               </span>
-              <p className="truncate font-['Montserrat'] text-sm font-extrabold text-white tabular-nums sm:text-base">
+              <p className="truncate font-['Montserrat'] text-sm font-extrabold text-slate-950 tabular-nums sm:text-base">
                 {formatIDR(cartTotals.grandTotal)}
               </p>
             </div>
@@ -449,14 +412,14 @@ export default function App() {
                   setPreviewState({ open: true, items: cart, message: cartMessage })
                 }
                 aria-label="Preview pesan order"
-                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/8 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/15 sm:px-3"
+                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:px-3"
               >
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Preview</span>
               </button>
               <a
                 href="#kalkulator"
-                className="inline-flex min-h-[36px] items-center rounded-xl bg-white px-3.5 text-xs font-bold text-[#040a24] hover:bg-sky-100 sm:px-4"
+                className="inline-flex min-h-[36px] items-center rounded-xl bg-slate-900 px-3.5 text-xs font-bold text-white hover:bg-blue-700 sm:px-4"
               >
                 Lanjut Order →
               </a>
@@ -465,7 +428,6 @@ export default function App() {
         </aside>
       )}
 
-      {/* Native <dialog> Order Preview Modal */}
       <OrderPreviewDialog
         open={previewState.open}
         onClose={() => setPreviewState((prev) => ({ ...prev, open: false }))}
@@ -475,15 +437,14 @@ export default function App() {
         onCopy={handleCopyMessage}
       />
 
-      {/* Minimal Toast Notification */}
       <div
         role="status"
         aria-live="polite"
         className="pointer-events-none fixed inset-x-3.5 top-16 z-50 flex justify-end sm:inset-x-auto sm:right-4"
       >
         {toastMessage && (
-          <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-[#07123a]/95 px-3.5 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-md">
-            <Check className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-900 px-3.5 py-2 text-xs font-medium text-white shadow-lg">
+            <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>
         )}
