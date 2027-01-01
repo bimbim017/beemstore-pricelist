@@ -115,42 +115,42 @@ export const DESAIN_ITEMS: PriceItem[] = [
     id: 'desain-poster',
     category: 'desain',
     name: 'Poster / Pamflet',
-    price: 40000,
+    price: 20000,
     column: 'left',
   },
   {
     id: 'desain-undangan',
     category: 'desain',
     name: 'Undangan / Flyer',
-    price: 35000,
+    price: 18000,
     column: 'left',
   },
   {
     id: 'desain-banner',
     category: 'desain',
     name: 'Banner / Spanduk',
-    price: 45000,
+    price: 25000,
     column: 'left',
   },
   {
     id: 'desain-idcard',
     category: 'desain',
     name: 'ID Card (5 pcs)',
-    price: 30000,
+    price: 15000,
     column: 'right',
   },
   {
     id: 'desain-menu',
     category: 'desain',
     name: 'Menu (1 hal)',
-    price: 35000,
+    price: 20000,
     column: 'right',
   },
   {
     id: 'desain-sertifikat',
     category: 'desain',
     name: 'Sertifikat / Piagam',
-    price: 25000,
+    price: 15000,
     column: 'right',
   },
 ];
@@ -160,7 +160,7 @@ export const INFOGRAFIS_ITEMS: PriceItem[] = [
     id: 'info-1-slide',
     category: 'infografis',
     name: '1 Slide / Desain',
-    price: 35000,
+    price: 20000,
     unit: 'per slide',
     calcPreset: { qty: 1 },
   },
@@ -168,7 +168,7 @@ export const INFOGRAFIS_ITEMS: PriceItem[] = [
     id: 'info-2-plus',
     category: 'infografis',
     name: '2 Slide atau lebih',
-    price: 25000,
+    price: 15000,
     unit: 'per slide',
     calcPreset: { qty: 3 },
   },
@@ -176,7 +176,7 @@ export const INFOGRAFIS_ITEMS: PriceItem[] = [
     id: 'info-6-feed',
     category: 'infografis',
     name: 'Paket 6 Feed IG',
-    price: 135000,
+    price: 75000,
     unit: 'paket hemat',
     calcPreset: { qty: 6 },
   },
@@ -193,15 +193,15 @@ export const PRESENTASI_ITEMS: PriceItem[] = [
     id: 'ppt-5-20',
     category: 'presentasi',
     name: '5 s/d 20 slide',
-    price: 9000,
-    unit: '(per 1 slide)',
-    calcPreset: { qty: 12 },
+    price: 3500,
+    unit: '(10 slide 35rb)',
+    calcPreset: { qty: 10 },
   },
   {
     id: 'ppt-21-40',
     category: 'presentasi',
     name: '21 s/d 40 slide',
-    price: 7500,
+    price: 3000,
     unit: '(per 1 slide)',
     calcPreset: { qty: 25 },
   },
@@ -209,7 +209,7 @@ export const PRESENTASI_ITEMS: PriceItem[] = [
     id: 'ppt-41-plus',
     category: 'presentasi',
     name: '41+ slide',
-    price: 6000,
+    price: 2500,
     unit: '(per 1 slide)',
     calcPreset: { qty: 45 },
   },
@@ -220,7 +220,7 @@ export const LANDING_PAGE_ITEMS: PriceItem[] = [
     id: 'web-2-4',
     category: 'landing-page',
     name: '2 s/d 4 blok',
-    price: 115000,
+    price: 60000,
     unit: '(per 1 blok)',
     calcPreset: { qty: 3, webFullCustom: false },
   },
@@ -228,7 +228,7 @@ export const LANDING_PAGE_ITEMS: PriceItem[] = [
     id: 'web-5-plus',
     category: 'landing-page',
     name: '5+ blok',
-    price: 95000,
+    price: 50000,
     unit: '(per 1 blok)',
     calcPreset: { qty: 6, webFullCustom: false },
   },
@@ -236,7 +236,7 @@ export const LANDING_PAGE_ITEMS: PriceItem[] = [
     id: 'web-full-custom',
     category: 'landing-page',
     name: 'Full Custom + Deploy',
-    price: 590000,
+    price: 350000,
     unit: '(siap online)',
     calcPreset: { qty: 1, webFullCustom: true },
   },
@@ -253,25 +253,25 @@ export const UNDANGAN_PACKAGES: UndanganPackage[] = [
   {
     id: 'undangan-basic',
     name: 'Web Undangan Basic',
-    price: 45000,
+    price: 25000,
     desc: 'Pilih tema, countdown, maps lokasi, nama tamu bebas',
   },
   {
     id: 'undangan-premium',
     name: 'Web Undangan Premium',
-    price: 75000,
+    price: 45000,
     desc: 'Musik latar, galeri foto, RSVP, amplop digital',
   },
   {
     id: 'undangan-eksklusif',
     name: 'Web Eksklusif Custom',
-    price: 120000,
+    price: 75000,
     desc: 'Desain dari nol sesuai request acara, buku tamu live',
   },
   {
     id: 'undangan-video',
     name: 'Video Undangan Reels/Story',
-    price: 35000,
+    price: 20000,
     desc: 'Video vertikal HD 30-45 detik siap kirim WA & IG',
   },
 ];
@@ -281,7 +281,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-basic',
     category: 'undangan-digital',
     name: 'Web Undangan Basic',
-    price: 45000,
+    price: 25000,
     column: 'left',
     calcPreset: { undanganPackageId: 'undangan-basic' },
   },
@@ -289,7 +289,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-premium',
     category: 'undangan-digital',
     name: 'Web Undangan Premium',
-    price: 75000,
+    price: 45000,
     column: 'left',
     calcPreset: { undanganPackageId: 'undangan-premium' },
   },
@@ -297,7 +297,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-eksklusif',
     category: 'undangan-digital',
     name: 'Web Eksklusif Custom',
-    price: 120000,
+    price: 75000,
     column: 'left',
     calcPreset: { undanganPackageId: 'undangan-eksklusif' },
   },
@@ -305,7 +305,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-video',
     category: 'undangan-digital',
     name: 'Video Undangan Reels',
-    price: 35000,
+    price: 20000,
     column: 'right',
     calcPreset: { undanganPackageId: 'undangan-video' },
   },
@@ -313,7 +313,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-music',
     category: 'undangan-digital',
     name: 'Add-on Musik & Galeri',
-    price: 15000,
+    price: 10000,
     column: 'right',
     calcPreset: { undanganPackageId: 'undangan-basic', undanganAddMusic: true },
   },
@@ -321,7 +321,7 @@ export const UNDANGAN_ITEMS: PriceItem[] = [
     id: 'undangan-domain',
     category: 'undangan-digital',
     name: 'Custom Domain .com',
-    price: 145000,
+    price: 135000,
     column: 'right',
     calcPreset: { undanganPackageId: 'undangan-premium', undanganAddDomain: true },
   },
@@ -335,10 +335,10 @@ export interface MlbbRankTier {
 }
 
 export const MLBB_RANK_TIERS: MlbbRankTier[] = [
-  { id: 'epic-legend', label: 'Epic → Legend', pricePerStar: 4500, badge: 'Populer' },
-  { id: 'legend-mythic', label: 'Legend → Mythic', pricePerStar: 6500, badge: 'Best Seller' },
-  { id: 'mythic-honor', label: 'Mythic → Honor (25★)', pricePerStar: 9500, badge: 'Worker' },
-  { id: 'honor-glory', label: 'Honor → Glory (50★)', pricePerStar: 13000, badge: 'High Tier' },
+  { id: 'epic-legend', label: 'Epic → Legend', pricePerStar: 3000, badge: 'Populer' },
+  { id: 'legend-mythic', label: 'Legend → Mythic', pricePerStar: 4500, badge: 'Best Seller' },
+  { id: 'mythic-honor', label: 'Mythic → Honor (25★)', pricePerStar: 7000, badge: 'Worker' },
+  { id: 'honor-glory', label: 'Honor → Glory (50★)', pricePerStar: 10000, badge: 'High Tier' },
 ];
 
 export const MLBB_ITEMS: PriceItem[] = [
@@ -346,7 +346,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-epic-legend',
     category: 'mlbb',
     name: 'Epic → Legend',
-    price: 4500,
+    price: 3000,
     unit: '/ ★',
     column: 'left',
     calcPreset: { mlbbMode: 'rank', mlbbTierId: 'epic-legend', qty: 5 },
@@ -355,7 +355,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-legend-mythic',
     category: 'mlbb',
     name: 'Legend → Mythic',
-    price: 6500,
+    price: 4500,
     unit: '/ ★',
     column: 'left',
     calcPreset: { mlbbMode: 'rank', mlbbTierId: 'legend-mythic', qty: 5 },
@@ -364,7 +364,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-grading',
     category: 'mlbb',
     name: 'Mythic Grading (10×)',
-    price: 75000,
+    price: 55000,
     unit: 'paket',
     column: 'left',
     calcPreset: { mlbbMode: 'grading', qty: 1 },
@@ -373,7 +373,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-honor-glory',
     category: 'mlbb',
     name: 'Mythic → Glory',
-    price: 9500,
+    price: 7000,
     unit: '/ ★',
     column: 'left',
     calcPreset: { mlbbMode: 'rank', mlbbTierId: 'mythic-honor', qty: 5 },
@@ -382,7 +382,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-mabar',
     category: 'mlbb',
     name: 'Jasa Mabar Ranked',
-    price: 9000,
+    price: 6000,
     unit: '/ match',
     column: 'right',
     calcPreset: { mlbbMode: 'mabar', qty: 3 },
@@ -391,7 +391,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-classic',
     category: 'mlbb',
     name: 'Push WR Classic',
-    price: 5000,
+    price: 3500,
     unit: '/ match',
     column: 'right',
     calcPreset: { mlbbMode: 'classic', qty: 5 },
@@ -400,7 +400,7 @@ export const MLBB_ITEMS: PriceItem[] = [
     id: 'mlbb-req-hero',
     category: 'mlbb',
     name: 'Req Hero / MVP',
-    price: 2000,
+    price: 1500,
     unit: '+/match',
     column: 'right',
     calcPreset: { mlbbMode: 'rank', mlbbTierId: 'legend-mythic', qty: 5, mlbbHeroReq: true },
@@ -416,9 +416,9 @@ export function formatIDR(amount: number): string {
 }
 
 export function getPptUnitPrice(slides: number): { unitPrice: number; tierLabel: string } {
-  if (slides >= 41) return { unitPrice: 6000, tierLabel: '41+ slide' };
-  if (slides >= 21) return { unitPrice: 7500, tierLabel: '21-40 slide' };
-  return { unitPrice: 9000, tierLabel: '5-20 slide' };
+  if (slides >= 41) return { unitPrice: 2500, tierLabel: '41+ slide' };
+  if (slides >= 21) return { unitPrice: 3000, tierLabel: '21-40 slide' };
+  return { unitPrice: 3500, tierLabel: '5-20 slide' };
 }
 
 export function getInfografisPricing(slides: number): {
@@ -428,21 +428,21 @@ export function getInfografisPricing(slides: number): {
 } {
   if (slides === 6) {
     return {
-      unitPrice: 22500,
-      subtotal: 135000,
+      unitPrice: 12500,
+      subtotal: 75000,
       tierLabel: 'Paket 6 Feed IG (hemat Rp 15.000)',
     };
   }
   if (slides >= 2) {
     return {
-      unitPrice: 25000,
-      subtotal: slides * 25000,
+      unitPrice: 15000,
+      subtotal: slides * 15000,
       tierLabel: '2+ slide',
     };
   }
   return {
-    unitPrice: 35000,
-    subtotal: 35000,
+    unitPrice: 20000,
+    subtotal: 20000,
     tierLabel: 'Satuan 1 slide',
   };
 }
@@ -454,21 +454,21 @@ export function getLandingPagePricing(blocks: number, isFullCustom: boolean): {
 } {
   if (isFullCustom) {
     return {
-      unitPrice: 590000,
-      subtotal: 590000,
+      unitPrice: 350000,
+      subtotal: 350000,
       tierLabel: 'Full Custom + Deploy',
     };
   }
   if (blocks >= 5) {
     return {
-      unitPrice: 95000,
-      subtotal: blocks * 95000,
+      unitPrice: 50000,
+      subtotal: blocks * 50000,
       tierLabel: '5+ blok',
     };
   }
   return {
-    unitPrice: 115000,
-    subtotal: blocks * 115000,
+    unitPrice: 60000,
+    subtotal: blocks * 60000,
     tierLabel: '2-4 blok',
   };
 }

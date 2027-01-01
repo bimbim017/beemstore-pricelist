@@ -169,8 +169,8 @@ export function OrderCalculator({
       case 'undangan-digital': {
         const pkg =
           UNDANGAN_PACKAGES.find((p) => p.id === calc.undanganPackageId) ?? UNDANGAN_PACKAGES[1];
-        const musicFee = calc.undanganAddMusic && pkg.id === 'undangan-basic' ? 15000 : 0;
-        const domainFee = calc.undanganAddDomain && pkg.id !== 'undangan-video' ? 145000 : 0;
+        const musicFee = calc.undanganAddMusic && pkg.id === 'undangan-basic' ? 10000 : 0;
+        const domainFee = calc.undanganAddDomain && pkg.id !== 'undangan-video' ? 135000 : 0;
         const total = pkg.price + musicFee + domainFee;
         const extras: string[] = [];
         if (musicFee > 0) extras.push('Musik & Galeri');
@@ -189,10 +189,10 @@ export function OrderCalculator({
       }
       case 'mlbb': {
         const count = Math.max(1, calc.mlbbCount);
-        const heroExtra = calc.mlbbReqHero ? 2000 : 0;
+        const heroExtra = calc.mlbbReqHero ? 1500 : 0;
 
         if (calc.mlbbMode === 'grading') {
-          const base = 75000 + (calc.mlbbReqHero ? 20000 : 0);
+          const base = 55000 + (calc.mlbbReqHero ? 15000 : 0);
           return {
             key: `mlbb-grading-${calc.mlbbReqHero ? 'hero' : 'std'}`,
             category: 'mlbb',
@@ -207,7 +207,7 @@ export function OrderCalculator({
         }
 
         if (calc.mlbbMode === 'mabar') {
-          const unit = 9000 + heroExtra;
+          const unit = 6000 + heroExtra;
           return {
             key: `mlbb-mabar-${calc.mlbbReqHero ? 'hero' : 'std'}`,
             category: 'mlbb',
@@ -222,7 +222,7 @@ export function OrderCalculator({
         }
 
         if (calc.mlbbMode === 'classic') {
-          const unit = 5000 + heroExtra;
+          const unit = 3500 + heroExtra;
           return {
             key: `mlbb-classic-${calc.mlbbReqHero ? 'hero' : 'std'}`,
             category: 'mlbb',
@@ -441,7 +441,7 @@ export function OrderCalculator({
                         onClick={() => calc.setInfografisSlides(6)}
                         className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-blue-700 hover:bg-blue-50"
                       >
-                        Paket 6 Feed (Rp 135rb)
+                        Paket 6 Feed (Rp 75rb)
                       </button>
                     </div>
                   </div>
@@ -524,7 +524,7 @@ export function OrderCalculator({
                             onChange={() => calc.setWebFullCustom(true)}
                             className="h-4 w-4 accent-blue-600"
                           />
-                          <span>Full Custom + Deploy (Rp 590rb)</span>
+                          <span>Full Custom + Deploy (Rp 350rb)</span>
                         </label>
                       </div>
                     </fieldset>
@@ -612,7 +612,7 @@ export function OrderCalculator({
                           />
                           <span>Tambah Musik &amp; Galeri</span>
                         </span>
-                        <span className="font-bold text-blue-600">+Rp 15.000</span>
+                        <span className="font-bold text-blue-600">+Rp 10.000</span>
                       </label>
                     )}
 
@@ -628,7 +628,7 @@ export function OrderCalculator({
                           />
                           <span>Custom Domain .com</span>
                         </span>
-                        <span className="font-bold text-blue-600">+Rp 145.000</span>
+                        <span className="font-bold text-blue-600">+Rp 135.000</span>
                       </label>
                     )}
                   </div>
@@ -741,7 +741,7 @@ export function OrderCalculator({
                         <span>Request Hero / MVP</span>
                       </span>
                       <span className="font-bold text-blue-600">
-                        +{calc.mlbbMode === 'grading' ? 'Rp 20.000' : 'Rp 2.000/match'}
+                        +{calc.mlbbMode === 'grading' ? 'Rp 15.000' : 'Rp 1.500/match'}
                       </span>
                     </label>
                   </div>

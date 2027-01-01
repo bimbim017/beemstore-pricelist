@@ -38,7 +38,7 @@ export default function App() {
   const [desainItemId, setDesainItemId] = useState<string>(DESAIN_ITEMS[0].id);
   const [desainQty, setDesainQty] = useState<number>(1);
   const [infografisSlides, setInfografisSlides] = useState<number>(3);
-  const [pptSlides, setPptSlides] = useState<number>(15);
+  const [pptSlides, setPptSlides] = useState<number>(10);
   const [webBlocks, setWebBlocks] = useState<number>(4);
   const [webFullCustom, setWebFullCustom] = useState<boolean>(false);
   const [undanganPackageId, setUndanganPackageId] = useState<string>('undangan-premium');
